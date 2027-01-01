@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="description" content="Iviwe Lenovo Laptop — landscape, Windows 11 inside: Lenovo Vantage, Microsoft Edge, Word, Excel, PowerPoint, Files, Downloads, Camera and everything a real Lenovo has.">
+<meta name="description" content="Iviwe Lenovo Laptop — landscape, Windows 11 inside: Lenovo Vantage, Microsoft Edge, Word, Excel, PowerPoint, Files, Downloads, Camera, laptop parts explained and a how-to-use guide in Settings and Vantage.">
 <meta name="theme-color" content="#0a2a5e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -374,7 +374,7 @@ var APPS={
  camera:{name:"Camera",icon:"camera",color:"linear-gradient(145deg,#4a5568,#1f2733)",desc:"Use your phone camera, take photos and save them to Pictures."},
  downloads:{name:"Downloads",icon:"downloads",color:"linear-gradient(145deg,#107c10,#0b5a0b)",desc:"Everything you download, in one place."},
  notepad:{name:"Notepad",icon:"notepad",color:"linear-gradient(145deg,#4cc2ff,#0067c0)",desc:"Write notes and save them to Documents."},
- settings:{name:"Settings",icon:"settings",color:"linear-gradient(145deg,#6b7a90,#3d4a5e)",desc:"Wallpaper, brightness, internet and about this laptop."},
+ settings:{name:"Settings",icon:"settings",color:"linear-gradient(145deg,#6b7a90,#3d4a5e)",desc:"Wallpaper, brightness, internet, laptop parts explained and how to use your laptop guide."},
  recycle:{name:"Recycle Bin",icon:"recycle",color:"linear-gradient(145deg,#7fb3d5,#3d6e9e)",desc:"Deleted files. Restore them or empty the bin."},
  calc:{name:"Calculator",icon:"calc",color:"linear-gradient(145deg,#e81123,#a50d1c)",desc:"A real calculator for sums, money and percentages."},
  paint:{name:"Paint",icon:"paint",color:"linear-gradient(145deg,#ff8c00,#d83b01)",desc:"Draw with your finger or mouse and save your picture."},
@@ -1356,7 +1356,7 @@ APPS.clock.name="Clock";
 APPS.terminal.name="Windows Terminal";
 Object.assign(APPS,{
  thispc:{name:"This PC",icon:"pc",color:"linear-gradient(145deg,#5b7ba5,#33506e)",desc:"Your Lenovo laptop — Local Disk (C:) 64 GB and all folders."},
- vantage:{name:"Lenovo Vantage",icon:"vantage",color:"linear-gradient(145deg,#e2231a,#a3120b)",desc:"Lenovo's own app: updates, battery, diagnostics, warranty and hardware settings."},
+ vantage:{name:"Lenovo Vantage",icon:"vantage",color:"linear-gradient(145deg,#e2231a,#a3120b)",desc:"Lenovo's own app: updates, battery, diagnostics, warranty, hardware settings, laptop parts and how-to-use guide."},
  security:{name:"Windows Security",icon:"shield",color:"linear-gradient(145deg,#107c10,#0a5c2e)",desc:"Antivirus and protection. Scan your files and check device health."},
  taskmgr:{name:"Task Manager",icon:"taskmgr",color:"linear-gradient(145deg,#8764b8,#4b2e83)",desc:"See open apps and performance. End a task to close an app."},
  word:{name:"Word",icon:"word",color:"linear-gradient(145deg,#2b579a,#185abd)",desc:"Write documents with headings and bold. Save to Documents or download."},
@@ -2259,8 +2259,350 @@ document.title="Iviwe Lenovo Laptop";
 renderDesktop();renderTaskbar();
 setTimeout(function(){
  $("#toasts").innerHTML="";
- toast("Welcome to your Lenovo, Iviwe 💻","Landscape like a real laptop. Lenovo Vantage, Edge, Word, Excel and everything else is inside — tap Start for all apps.");
+ toast("Welcome to your Lenovo, Iviwe 💻","Landscape like a real laptop. Lenovo Vantage, Edge, Word, Excel and everything else is inside — tap Start for all apps. Laptop parts and the how-to-use guide are in Settings and Vantage.");
 },650);
+</script>
+
+<style>
+/* ===== Laptop parts + how-to-use guide (Settings & Lenovo Vantage) ===== */
+.partsJump{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.partsJump .btn{flex:1;min-width:160px;justify-content:center;font-weight:600;min-height:46px}
+.partsSection,.guideSection{margin-top:28px;scroll-margin-top:12px}
+.partsIntro{color:#5b6575;font-size:13.5px;line-height:1.65;margin:0 0 14px}
+.laptopDiagram{background:linear-gradient(160deg,#1b2740,#0d1526);border:1px solid #2c3c5c;border-radius:16px;padding:20px 14px 14px;color:#fff;margin-bottom:14px}
+.diagramScreen{max-width:560px;margin:0 auto;background:radial-gradient(420px 260px at 78% 88%,rgba(0,190,255,.85),transparent 60%),linear-gradient(150deg,#123f8f,#071d52);border:10px solid #101623;border-bottom-width:16px;border-radius:14px 14px 4px 4px;min-height:205px;position:relative;padding:16px;overflow:hidden}
+.diagramBrand{position:absolute;left:14px;top:12px;font-weight:700;letter-spacing:.4px;font-size:14px}
+.diagramBrand span{color:#e2231a}
+.diagramWin{display:grid;grid-template-columns:repeat(4,44px);gap:8px;justify-content:center;margin:52px auto 58px}
+.diagramWin i{width:44px;height:44px;border-radius:10px;display:block}
+.diagramBase{max-width:630px;margin:0 auto;background:linear-gradient(#2e3850,#161d2c);border-radius:4px 4px 18px 18px;padding:14px 20px 16px;position:relative;box-shadow:0 14px 28px rgba(0,0,0,.45)}
+.keyboardKeys{height:66px;border-radius:8px;background-color:#232d42;background-image:repeating-linear-gradient(90deg,#3d4a66 0 32px,#232d42 32px 37px),repeating-linear-gradient(0deg,#3d4a66 0 13px,#232d42 13px 17px)}
+.diagramTouchpad{width:160px;height:54px;margin:12px auto 2px;border:1.5px solid #5b6b84;border-radius:10px;background:#202a3e}
+.hotspot{position:absolute;min-height:38px;padding:7px 12px;border-radius:19px;border:1px solid rgba(255,255,255,.65);background:rgba(8,18,38,.88);color:#fff;font-size:12.5px;font-weight:600;z-index:2}
+.hotspot:hover{background:#0067c0}
+.hotspot.on{background:#e2231a;border-color:#ffb3ad}
+.insideRow{display:flex;flex-wrap:wrap;gap:7px;align-items:center;justify-content:center;margin-top:16px}
+.insideRow>span{font-size:12.5px;color:#c9d8ec;font-weight:600}
+.insideChip{min-height:40px;padding:8px 13px;border-radius:20px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);color:#fff;font-size:12.5px;font-weight:600}
+.insideChip:hover{background:#0067c0}
+.insideChip.on{background:#e2231a;border-color:#ffb3ad}
+.partsSearchRow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.partsSearchRow .input{flex:1;min-width:180px;border-radius:20px}
+.partsGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.partCard{text-align:left;background:#fff;border:2px solid #e2e7f0;border-radius:14px;padding:14px;min-height:138px;display:flex;flex-direction:column;gap:6px;color:#1b1b1b;font-family:inherit}
+.partCard:hover{border-color:#9ec5ef}
+.partCard.on{border-color:#0067c0;background:#eef5fd}
+.partTile{width:52px;height:36px;border-radius:9px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:12.5px;letter-spacing:.5px}
+.partCard b{font-size:15px;line-height:1.25}
+.partCard span{color:#5b6575;font-size:12.5px;line-height:1.45}
+.partDetail{margin-top:12px}
+.partDetail h4{margin:0 0 4px;font-size:19px}
+.partDetail .tagline{color:#0067c0;font-weight:700;font-size:13.5px;margin:0 0 10px}
+.partDetail p{color:#3d4656;font-size:14px;line-height:1.65;margin:0 0 12px}
+.detailCols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:13px}
+.detailBox{background:#f4f7fb;border:1px solid #e2e7f0;border-radius:11px;padding:13px 14px}
+.detailBox b{display:block;font-size:13px;margin-bottom:5px}
+.detailBox span{color:#4a5468;font-size:13px;line-height:1.6}
+.guideStep{background:#fff;border:1px solid #e2e7f0;border-radius:12px;margin-bottom:9px;overflow:hidden}
+.guideStep summary{min-height:54px;display:flex;align-items:center;gap:12px;padding:10px 14px;cursor:pointer;font-weight:600;font-size:14.5px;list-style:none}
+.guideStep summary::-webkit-details-marker{display:none}
+.guideStep summary .chev{margin-left:auto;color:#6a7484;font-size:18px;flex:0 0 auto}
+.guideStep[open ] summary .chev{transform:rotate(90deg)}
+.stepNum{width:32px;height:32px;border-radius:50%;background:#0067c0;color:#fff;display:grid;place-items:center;flex:0 0 auto;font-size:14px;font-weight:700}
+.guideBody{padding:2px 16px 16px 58px;color:#3d4656;font-size:13.5px;line-height:1.65}
+.guideBody ul{margin:0 0 13px;padding-left:19px}
+.guideBody li{margin-bottom:5px}
+.guideBody kbd{background:#eef2f8;border:1px solid #cfd7e4;border-bottom-width:2px;border-radius:6px;padding:1px 7px;font-family:inherit;font-size:12.5px;font-weight:600;color:#1b1b1b;white-space:nowrap}
+.sourceLinks{font-size:12.5px;color:#5b6575;line-height:1.8;margin-top:16px}
+.sourceLinks a{color:#0067c0;font-weight:600}
+@media (max-width:640px){.detailCols{grid-template-columns:1fr}.guideBody{padding-left:16px}}
+@media (max-width:520px){
+ .diagramScreen{min-height:185px;padding:12px}
+ .diagramWin{grid-template-columns:repeat(4,36px);margin:48px auto 54px}
+ .diagramWin i{width:36px;height:36px}
+ .hotspot{font-size:11.5px;padding:6px 9px;min-height:36px}
+ .partsGrid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+}
+</style>
+<script>
+"use strict";
+/* ===== Laptop parts explained + How to use your laptop guide =====
+   Added from Iviwe's links: Notix laptop parts explained, HowStuffWorks
+   How Laptops Work, Urban Community Tech + Laptech how-to-use guides.
+   Shown inside Settings AND Lenovo Vantage, with a tappable diagram. */
+function laptopPartsData(){
+ var used=totalSize(FS),total=64*1024*1024*1024;
+ return [
+ {id:"processor",tile:"CPU",color:"linear-gradient(145deg,#e2231a,#8f0f08)",name:"Processor (CPU)",tag:"The brain — decides how fast everything runs",
+  what:"The processor does all the thinking: opening apps, calculating spreadsheets, playing video. Names like Intel Core i5 or AMD Ryzen 5 tell the class — a bigger number (i3, i5, i7 / Ryzen 3, 5, 7) means more power, and a newer generation is faster and uses less battery. Cores are separate workers inside it: 4–6 cores handle everyday work, 8 or more help with editing and heavy apps.",
+  good:"Study and office: Core i3 / Ryzen 3 or a Core i5 is enough. Work and programming: Core i5 / i7 or Ryzen 5 / 7. Gaming and editing: a powerful H-series Core i7 / Ryzen 7.",
+  here:"Your phone processor runs everything here — Edge, Word, Excel and games. Open Task Manager to see the CPU working live.",
+  tryLabel:"See CPU in Task Manager",tryApp:"taskmgr"},
+ {id:"ram",tile:"RAM",color:"linear-gradient(145deg,#8764b8,#4b2e83)",name:"Memory (RAM)",tag:"The desk — everything open right now sits here",
+  what:"RAM holds what you are using at this moment: the browser and its tabs, Word, a game. A bigger desk means more apps open without slowing down or tabs reloading. RAM clears when the laptop switches off — your files are not kept here, that is the SSD's job. DDR4 and DDR5 are generations; DDR5 is faster.",
+  good:"8 GB is the minimum for browsing, study and office. 16 GB is the sweet spot for most people. 32 GB or more is for video editing, 3D and heavy projects.",
+  here:"Every window you open here uses your phone memory. If things feel slow, close windows you are not using — Task Manager shows what is open.",
+  tryLabel:"See open apps in Task Manager",tryApp:"taskmgr"},
+ {id:"ssd",tile:"SSD",color:"linear-gradient(145deg,#107c10,#0a4d0a)",name:"Storage (SSD)",tag:"The cupboard — Windows, apps and files live here",
+  what:"The SSD keeps everything permanently, even when the laptop is off: Windows, programs, photos and documents. An SSD is fast and silent, so Windows starts in seconds and apps open almost instantly. NVMe is the fastest kind. The old spinning HDD is slow and rare in modern laptops — if a laptop takes ages to start, an HDD is often the reason.",
+  good:"256 GB is tight, 512 GB is the sweet spot, and 1 TB or more suits games, video and big photo libraries. One modern game alone can take 50–150 GB.",
+  here:"This laptop shows Local Disk (C:) — 64 GB. Your files this session use "+fmtSize(used)+", so "+fmtSize(total-used)+" is free. Downloads land in the Downloads folder.",
+  tryLabel:"Open This PC — Local Disk (C:)",tryApp:"thispc"},
+ {id:"graphics",tile:"GPU",color:"linear-gradient(145deg,#e3008c,#7a004d)",name:"Graphics (GPU)",tag:"Draws the picture — games, video and 3D",
+  what:"The graphics card draws everything on screen. Integrated graphics (Intel Iris Xe, Intel Arc, AMD Radeon) are built into the processor and handle study, office, films, YouTube and light games. A dedicated card (NVIDIA GeForce RTX 3050, 4050, 4060…) is a separate powerful chip with its own memory, needed for modern games, editing and 3D. In RTX 4060, 40 is the generation and 60 is the tier.",
+  good:"No gaming or editing? Integrated graphics keep the laptop lighter, quieter and longer on battery. Gaming in Full HD: an RTX 4050–4070 with 6–8 GB video memory.",
+  here:"Your phone graphics draw this desktop, Paint, Photos, Media Player and Snake. Try a game to see it work.",
+  tryLabel:"Try Xbox Games",tryApp:"games"},
+ {id:"screen",tile:"15.6″",color:"linear-gradient(145deg,#0067c0,#003a70)",name:"Screen (Display)",tag:"15.6″ Full HD — what you look at all day",
+  what:"Screen size is measured corner to corner: 13–14″ is light and compact, 15.6–16″ is the all-rounder, 17″ is big to carry. Full HD (1920×1080) is the standard sharpness; 2K and 4K are sharper for photo and video work. IPS panels give good colours from any angle, OLED gives deep blacks. 60 Hz is standard refresh; 120 Hz and up makes motion smoother for games. Brighter screens (300–400 nits) stay clear near a window.",
+  good:"For most people: 15.6″ Full HD IPS. Turn brightness up outside, down at night to save battery. Matte screens reflect less than glossy ones.",
+  here:"Your Lenovo screen is landscape like a real laptop — turn your phone sideways and go full screen. Brightness is in Settings and quick settings.",
+  tryLabel:"Landscape + full screen",tryApp:"landscape"},
+ {id:"battery",tile:"Wh",color:"linear-gradient(145deg,#f7630c,#a83a00)",name:"Battery & Charger",tag:"Power to work anywhere, unplugged",
+  what:"Battery size is measured in watt-hours (Wh): more Wh means longer unplugged. Modern laptops use lithium-ion batteries — light, long-lasting, and happy to be charged any time. Battery life also depends on the processor, graphics and screen brightness, so gaming laptops drain faster. That is normal.",
+  good:"40–50 Wh gives a few hours; 60–80 Wh can last most of a working day. Plug in when low, avoid running to 0% often, and use the correct charger — powerful laptops need 130–240 W adapters.",
+  here:"This laptop runs on your phone battery. Lenovo Vantage shows the live percentage, power mode and battery conservation mode (stops charging near 60% to protect battery life).",
+  tryLabel:"Battery in Lenovo Vantage",tryApp:"vantage"},
+ {id:"ports",tile:"USB",color:"linear-gradient(145deg,#00b294,#00594a)",name:"Ports & Connections",tag:"Where things plug in — USB, HDMI, charger",
+  what:"Ports are the openings on the sides. USB-A is the regular big USB for flash drives and mice. USB-C is small, fits both ways, and on many laptops also charges the laptop and drives a monitor. Thunderbolt 4 / USB4 is the fastest USB-C for monitors, fast drives and docking stations. HDMI connects a TV or bigger screen, and the headphone jack fits earphones. A charger plug should fit one way without force — never push hard.",
+  good:"Look for at least one USB-C, one or two USB-A, HDMI and a headphone jack. Wi-Fi 6 or newer and Bluetooth connect headphones, mice and the internet without cables.",
+  here:"Here your phone charging port is the laptop port. Plug in to charge, and use File Explorer → Upload from phone to bring files in, or Phone Link to see your phone and laptop together.",
+  tryLabel:"Open Phone Link",tryApp:"phonelink"},
+ {id:"windows",tile:"Win 11",color:"linear-gradient(145deg,#28a8ea,#0364b8)",name:"Windows 11",tag:"The operating system — runs everything",
+  what:"Windows is the main software that runs the laptop: the desktop, Start menu, taskbar, File Explorer, Settings and all your apps. Windows 11 is the latest Windows — good for study, work and games, and it runs almost any program. Other systems are macOS on MacBooks, and ChromeOS or Linux on some laptops. Updates fix problems and close security gaps, so let them install when you are on power and Wi-Fi.",
+  good:"Keep Windows updated, use Windows Security for antivirus, and check Lenovo Vantage for driver and BIOS updates made for your machine.",
+  here:"This is Windows 11 style inside: Start, taskbar, Microsoft Edge, Store, Word, Excel, PowerPoint, Security, Settings and Recycle Bin — tap Start to see all apps.",
+  tryLabel:"Open Microsoft Store",tryApp:"store"},
+ {id:"keyboard",tile:"⌨",color:"linear-gradient(145deg,#4a5568,#1f2733)",name:"Keyboard & Touchpad",tag:"Type, click, scroll — your hands on the laptop",
+  what:"The keyboard types words, numbers and symbols. The long key at the bottom is the space bar, Enter starts a new line or confirms, Backspace deletes left of the cursor, and Shift makes capitals. The touchpad is the flat rectangle below the keyboard: slide one finger to move the pointer, tap once to click, tap twice quickly to open, and slide two fingers to scroll. A USB or Bluetooth mouse works too.",
+  good:"Learn a few shortcuts: Ctrl+C copy, Ctrl+V paste, Ctrl+S save, Alt+Tab switch apps. For @ in an email, many keyboards use Shift+2 — or look for @ printed on a key.",
+  here:"Type with your phone keyboard in any text box, or tap the keyboard icon on the taskbar for the on-screen laptop keyboard.",
+  tryLabel:"Open the laptop keyboard",tryApp:"keyboard"},
+ {id:"camera",tile:"📷",color:"linear-gradient(145deg,#33506e,#16283e)",name:"Camera, Speakers & Mic",tag:"Video calls, photos and sound",
+  what:"The camera sits at the top of the screen for video calls and photos, the microphone picks up your voice, and small built-in speakers play sound. Headphones sound better and keep calls private. Before a call, check your camera view, sit the laptop on a steady surface, and keep food and drinks away from the keyboard.",
+  good:"Allow camera and microphone access only for apps you trust. Lenovo Vantage has camera privacy and microphone mute switches when you want them off.",
+  here:"Camera uses your phone camera and saves photos to Pictures. Sound Recorder uses the microphone and saves to Music.",
+  tryLabel:"Open Camera",tryApp:"camera"},
+ {id:"wifi",tile:"Wi-Fi",color:"linear-gradient(145deg,#00b7c3,#006a80)",name:"Wi-Fi & Bluetooth",tag:"Internet and wireless accessories",
+  what:"Wi-Fi connects the laptop to the internet through a nearby network: tap the Wi-Fi symbol near the clock, choose the network name, and enter the password. The laptop remembers it next time. Wi-Fi 6, 6E and 7 are newer, faster and more stable. Bluetooth connects headphones, mice and phones without cables. On public Wi-Fi, avoid banking and important passwords.",
+  good:"Write your home Wi-Fi name and password somewhere safe. If a page suddenly asks for a password or payment, close it and open the real website yourself.",
+  here:"This laptop connects automatically through your phone. Edge, Weather, Maps and Teams use your phone data or Wi-Fi, like any app — it cannot create free data.",
+  tryLabel:"Browse in Microsoft Edge",tryApp:"browser"},
+ {id:"cooling",tile:"Fan",color:"linear-gradient(145deg,#7fb3d5,#33506e)",name:"Cooling, Body & Build",tag:"Fan and heat pipes keep it fast and safe",
+  what:"The processor and graphics make heat, so a laptop has a small fan, heat sink and heat pipes to move hot air out. If it gets too hot it slows itself down to stay safe. Put the laptop on a stable, flat surface where air can move, and keep the vents clear. A metal body (aluminium) is sturdier; plastic is lighter and cheaper. Under 1.5 kg is easy to carry daily; gaming laptops weigh 2–3 kg.",
+  good:"Business lines like Lenovo ThinkPad are built sturdy with comfortable keyboards. If the fan is always loud, close heavy apps and check for updates in Vantage.",
+  here:"Your phone does the cooling here. Camera, games and video can warm it up — give it a rest, take the cover off, and keep it out of direct sun.",
+  tryLabel:"Run diagnostics in Vantage",tryApp:"vantage"}
+ ];
+}
+function laptopGuideData(){
+ return [
+ {title:"Turn it on, sign in, shut down safely",tryLabel:"Open Start menu",tryApp:"start",points:[
+  "Open the lid and press the <b>power button</b> once (usually above the keyboard or on the side), then give it a moment to start.",
+  "Sign in with your password, PIN or fingerprint. Passwords are case-sensitive — a capital letter is different from a small one.",
+  "Here: turn your phone <b>sideways for landscape</b>, tap <b>Sign in</b> on the lock screen, and use <b>Start → power</b> for Lock, Sleep, Restart and Shut down.",
+  "When you finish, <b>save your work first</b>, then Start → power symbol → <b>Shut down</b>. Closing the lid usually sleeps — good for a short break, not the same as off.",
+  "Only hold the power button down if the laptop is frozen and nothing else works — unsaved work can disappear."]},
+ {title:"Keyboard and touchpad",tryLabel:"Open the laptop keyboard",tryApp:"keyboard",points:[
+  "<b>Space bar</b> makes a space, <b>Enter</b> starts a new line or confirms, <b>Backspace</b> deletes left of the cursor, <b>Shift</b> + a letter makes a capital, and the <b>arrow keys</b> move through text.",
+  "For <b>@</b> in an email address, many keyboards use <kbd>Shift</kbd> + <kbd>2</kbd>. Layouts differ, so look for @ printed on a key.",
+  "Touchpad: slide <b>one finger</b> to move the pointer, <b>tap once</b> to select, <b>tap twice quickly</b> to open, <b>two fingers</b> together to scroll.",
+  "Here: type with your phone keyboard, or tap the <b>keyboard icon on the taskbar</b> for the on-screen laptop keyboard."]},
+ {title:"Desktop, Start menu and taskbar",tryLabel:"Open Start menu",tryApp:"start",points:[
+  "The <b>desktop</b> is your main workspace — tap an icon to open that app.",
+  "The <b>taskbar</b> along the bottom has Start, Search, open apps, Wi-Fi, sound, battery and the clock. A line under an icon means that app is open.",
+  "Use <b>Search</b> before hunting through icons: tap Start and type “settings”, “photos” or “calculator”. Experienced users search too.",
+  "Close windows you are not using so you do not lose track of your work. Here, <b>Task View</b> shows everything open and <b>Widgets</b> shows weather and quick cards."]},
+ {title:"Connect to Wi-Fi and browse the internet",tryLabel:"Open Microsoft Edge",tryApp:"browser",points:[
+  "Tap the <b>Wi-Fi symbol near the clock</b>, choose your network name, and enter the password if asked. The laptop remembers it after the first time.",
+  "A <b>browser</b> (Microsoft Edge, Chrome, Firefox) visits websites. Type a website address or a search in the long bar at the top. A <b>tab</b> is another page inside the same window.",
+  "On public Wi-Fi, avoid banking, shopping and important passwords. If a page unexpectedly asks for payment, close it and open the real website yourself.",
+  "Here: internet comes through your <b>phone data or Wi-Fi</b> automatically, like any app. It cannot create free data."]},
+ {title:"Create, save and find your files",tryLabel:"Open File Explorer",tryApp:"explorer",points:[
+  "A <b>file</b> is a document, photo or download. A <b>folder</b> holds related files. In Word use <b>File → Save As</b> and give a clear name — “CV Iviwe 2027” beats “new document”.",
+  "<b>File Explorer</b> is where files live: check <b>Desktop, Documents, Downloads and Pictures</b> first. Downloads from the internet land in Downloads.",
+  "Lost a file? Search in File Explorer by part of its name before saving another copy.",
+  "Here: <b>Upload from phone</b> brings files in, and downloads go to Downloads and your phone. Files stay in this session, so download anything important to keep it."]},
+ {title:"Apps and documents — Word, Excel, Store",tryLabel:"Open Word",tryApp:"word",points:[
+  "Start small: write a letter or list in <b>Word</b>, save it, close it, then find it again. That full path is the skill.",
+  "<b>Excel</b> is for tables and sums (formulas like =SUM(A1:A5)), <b>PowerPoint</b> makes slides, <b>Outlook</b> is email and <b>Teams</b> is chat and meetings.",
+  "Install apps from the <b>Microsoft Store</b> or trusted websites only. Be careful with unsafe downloads and surprise pop-ups.",
+  "Here: everything a Lenovo comes with is already installed and free — tap <b>Start → All apps</b> to see the full list."]},
+ {title:"Camera, sound and video calls",tryLabel:"Open Camera",tryApp:"camera",points:[
+  "Allow <b>camera and microphone</b> access when your phone or laptop asks — only for apps you trust.",
+  "For a call: headphones if the room is noisy, check your camera view first, laptop on a steady surface, light in front of you.",
+  "Only join meeting links from people or organisations you expect. Check the sender before opening attachments.",
+  "Here: <b>Camera</b> saves photos to Pictures, <b>Sound Recorder</b> saves voice to Music, and Lenovo Vantage has camera privacy and mic mute switches."]},
+ {title:"Shortcuts that save time",tryLabel:"Practise in Notepad",tryApp:"notepad",points:[
+  "<kbd>Ctrl</kbd> + <kbd>C</kbd> copy &nbsp;·&nbsp; <kbd>Ctrl</kbd> + <kbd>V</kbd> paste &nbsp;·&nbsp; <kbd>Ctrl</kbd> + <kbd>X</kbd> cut &nbsp;·&nbsp; <kbd>Ctrl</kbd> + <kbd>S</kbd> save",
+  "<kbd>Alt</kbd> + <kbd>Tab</kbd> switch between open apps &nbsp;·&nbsp; <kbd>Windows</kbd> + <kbd>E</kbd> open File Explorer",
+  "Learn one or two you use often. There is no rush — shortcuts are a bonus, not a test."]},
+ {title:"Battery and charging care",tryLabel:"Battery in Lenovo Vantage",tryApp:"vantage",points:[
+  "Plug in the charger when the battery is low. You can keep using the laptop while it charges — just do not bend the cord or pull it out by the cable.",
+  "Avoid letting it drop to <b>0%</b> often, and do not leave it plugged in at 100% forever. Lenovo Vantage <b>conservation mode</b> stops near 60% to protect battery life.",
+  "Lower screen brightness and use <b>Battery saver</b> power mode to last longer. Games and video drain battery fastest — that is normal.",
+  "Keep food and drinks away from the keyboard, and give the laptop air around it so the fan can cool it."]},
+ {title:"Updates, safety and shutting down properly",tryLabel:"Open Windows Security",tryApp:"security",points:[
+  "Let <b>Windows Update</b> and <b>Lenovo Vantage</b> install updates on power and Wi-Fi — they fix problems and close security gaps.",
+  "<b>Windows Security</b> is your antivirus. Run a quick scan, keep real-time protection and the firewall on.",
+  "Use a screen lock and a different long password for each important account. <b>Never share a one-time sign-in code</b> with someone who contacts you unexpectedly.",
+  "Finish properly: save your work, then <b>Start → power → Shut down</b>. This prevents data loss and keeps the laptop healthy."]}
+ ];
+}
+function partsGuideHTML(){
+ var parts=laptopPartsData(),guide=laptopGuideData();
+ var chips=["processor","ram","ssd","graphics","battery","wifi","cooling"].map(function(id){
+  var p=parts.filter(function(x){return x.id===id})[0];
+  return '<button type="button" class="insideChip" data-part="'+id+'">'+esc(p.name.replace(/ \(.*\)/,""))+"</button>";
+ }).join("");
+ return '<section class="partsSection" data-section="parts"><h3 class="sec" style="font-size:19px">🔩 Inside your laptop — parts explained</h3>'+
+  '<p class="partsIntro">Every laptop, Lenovo or any brand, is built from the same parts. Remember it like this: '+
+  '<b>processor = brain</b>, <b>RAM = desk</b>, <b>SSD = cupboard</b>, <b>graphics = picture</b>. '+
+  'Tap a part on the laptop, a chip, or a card below to see what it does, how much you need, and what it means in this laptop.</p>'+
+  '<div class="laptopDiagram" aria-label="Diagram of a laptop — tap a label">'+
+   '<div class="diagramScreen"><span class="diagramBrand">Lenovo<span>.</span></span>'+
+    '<button type="button" class="hotspot" data-part="camera" style="top:10px;left:50%;transform:translateX(-50%)">📷 Camera</button>'+
+    '<div class="diagramWin" aria-hidden="true"><i style="background:#4cc2ff"></i><i style="background:#00b7c3"></i><i style="background:#8764b8"></i><i style="background:#ffb900"></i></div>'+
+    '<button type="button" class="hotspot" data-part="screen" style="left:10px;bottom:10px">🖥 Screen 15.6″ Full HD</button>'+
+    '<button type="button" class="hotspot" data-part="windows" style="right:10px;bottom:10px">Windows 11</button>'+
+   '</div>'+
+   '<div class="diagramBase"><div class="keyboardKeys" aria-hidden="true"></div>'+
+    '<button type="button" class="hotspot" data-part="keyboard" style="left:12px;top:28px">⌨ Keyboard</button>'+
+    '<button type="button" class="hotspot" data-part="ports" style="right:12px;top:28px">🔌 Ports</button>'+
+    '<div class="diagramTouchpad" aria-hidden="true"></div>'+
+    '<button type="button" class="hotspot" data-part="keyboard" style="left:50%;bottom:8px;transform:translateX(-50%)">Touchpad</button>'+
+   '</div>'+
+   '<div class="insideRow"><span>Inside the base:</span>'+chips+"</div>"+
+  '</div>'+
+  '<div class="partsSearchRow"><input class="input" data-parts-q type="search" placeholder="Search parts — try RAM, battery, ports…" aria-label="Search laptop parts">'+
+  '<span class="muted" data-parts-count>'+parts.length+' parts</span></div>'+
+  '<div class="partsGrid" data-parts-grid></div>'+
+  '<div class="card partDetail" data-part-detail aria-live="polite"></div>'+
+  '</section>'+
+  '<section class="guideSection" data-section="guide"><h3 class="sec" style="font-size:19px">📖 How to use your laptop — step by step</h3>'+
+  '<p class="partsIntro">A beginner guide for a Windows Lenovo, one step at a time. You do not need to master it all at once — learn one task you will use this week, practise it here with the <b>Try it</b> buttons, and build the routine.</p>'+
+  guide.map(function(s,i){
+   return '<details class="guideStep"'+(i===0?" open":"")+'><summary><span class="stepNum">'+(i+1)+"</span><span>"+esc(s.title)+'</span><span class="chev" aria-hidden="true">›</span></summary>'+
+    '<div class="guideBody"><ul>'+s.points.map(function(pt){return "<li>"+pt+"</li>"}).join("")+"</ul>"+
+    '<button type="button" class="btn primary" data-try="'+esc(s.tryApp)+'">Try it: '+esc(s.tryLabel)+"</button></div></details>";
+  }).join("")+
+  '<p class="sourceLinks">Learn more from your links: '+
+  '<a href="https://notix.uz/en/blog/laptop-parts-explained/" target="_blank" rel="noopener">Notix — laptop parts explained ↗</a> · '+
+  '<a href="https://computer.howstuffworks.com/laptop.htm" target="_blank" rel="noopener">HowStuffWorks — how laptops work ↗</a> · '+
+  '<a href="https://urbancomtech.org/blog/digital-skills/how-to-use-laptop" target="_blank" rel="noopener">Urban Community Tech — how to use a laptop ↗</a> · '+
+  '<a href="https://laptechelectronics.co.ke/blog/how-to-use-a-laptop" target="_blank" rel="noopener">Laptech — beginner’s guide ↗</a></p>'+
+  '</section>';
+}
+function tryAction(app){
+ if(app==="landscape"){goLandscape();return}
+ if(app==="keyboard"){toggleKeyboard(true);return}
+ if(app==="start"){toggleStart();return}
+ openApp(app);
+}
+function wirePartsGuide(root){
+ var parts=laptopPartsData(),selected="processor",query="";
+ var grid=$("[data-parts-grid]",root),detail=$("[data-part-detail]",root),
+     count=$("[data-parts-count]",root),search=$("[data-parts-q]",root);
+ function partById(id){return parts.filter(function(p){return p.id===id})[0]}
+ function renderGrid(){
+  var list=parts.filter(function(p){
+   return !query||(p.name+" "+p.tag+" "+p.what).toLowerCase().indexOf(query)>=0;
+  });
+  count.textContent=list.length+(list.length===1?" part":" parts");
+  grid.innerHTML=list.length?list.map(function(p){
+   return '<button type="button" class="partCard'+(p.id===selected?" on":"")+'" data-part="'+p.id+'" aria-pressed="'+(p.id===selected)+'">'+
+    '<span class="partTile" style="background:'+p.color+'">'+esc(p.tile)+"</span><b>"+esc(p.name)+"</b><span>"+esc(p.tag)+"</span></button>";
+  }).join(""):'<div class="empty" style="grid-column:1/-1"><span class="big">🔍</span>No part matches “'+esc(query)+'”. Try processor, RAM, SSD, graphics, screen, battery, ports or Windows.</div>';
+  $$("[data-part]",grid).forEach(function(b){b.addEventListener("click",function(){select(b.getAttribute("data-part"),true)})});
+ }
+ function renderDetail(){
+  var p=partById(selected);if(!p)return;
+  detail.innerHTML='<div style="display:flex;gap:13px;align-items:flex-start;flex-wrap:wrap">'+
+   '<span class="partTile" style="background:'+p.color+';width:64px;height:46px;font-size:15px">'+esc(p.tile)+"</span>"+
+   '<div style="flex:1;min-width:200px"><h4>'+esc(p.name)+'</h4><p class="tagline">'+esc(p.tag)+"</p></div></div>"+
+   "<p>"+esc(p.what)+"</p>"+
+   '<div class="detailCols"><div class="detailBox"><b>✅ How much you need</b><span>'+esc(p.good)+"</span></div>"+
+   '<div class="detailBox"><b>💻 In this laptop</b><span>'+esc(p.here)+"</span></div></div>"+
+   '<button type="button" class="btn primary" data-try="'+esc(p.tryApp)+'">Try it: '+esc(p.tryLabel)+"</button>";
+  var btn=$("[data-try]",detail);
+  if(btn)btn.addEventListener("click",function(){tryAction(btn.getAttribute("data-try"))});
+ }
+ function markHotspots(){
+  $$(".hotspot[data-part],.insideChip[data-part]",root).forEach(function(b){
+   b.classList.toggle("on",b.getAttribute("data-part")===selected);
+  });
+ }
+ function select(id,scroll){
+  if(!partById(id))return;
+  selected=id;renderGrid();renderDetail();markHotspots();
+  if(scroll&&detail.scrollIntoView){
+   var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+   detail.scrollIntoView({behavior:reduce?"auto":"smooth",block:"nearest"});
+  }
+ }
+ $$(".hotspot[data-part],.insideChip[data-part]",root).forEach(function(b){
+  b.addEventListener("click",function(){select(b.getAttribute("data-part"),true)});
+ });
+ $$(".guideSection [data-try]",root).forEach(function(b){
+  b.addEventListener("click",function(){tryAction(b.getAttribute("data-try"))});
+ });
+ search.addEventListener("input",function(){query=search.value.trim().toLowerCase();renderGrid()});
+ renderGrid();renderDetail();markHotspots();
+}
+function scrollToSection(win,which){
+ var sec=win.body.querySelector('[data-section="'+which+'"]');
+ if(!sec)return;
+ var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ sec.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
+}
+function addPartsGuide(win,afterSelector){
+ var pad=$(".pad",win.body);if(!pad||pad.querySelector(".partsSection"))return;
+ pad.insertAdjacentHTML("beforeend",partsGuideHTML());
+ var anchor=afterSelector?pad.querySelector(afterSelector):null;
+ var jump='<div class="partsJump"><button type="button" class="btn" data-jump="parts">🔩 Laptop parts explained</button>'+
+  '<button type="button" class="btn" data-jump="guide">📖 How to use your laptop</button></div>';
+ if(anchor)anchor.insertAdjacentHTML("afterend",jump);
+ else pad.insertAdjacentHTML("afterbegin",jump);
+ $$("[data-jump]",pad).forEach(function(b){
+  b.addEventListener("click",function(){scrollToSection(win,b.getAttribute("data-jump"))});
+ });
+ wirePartsGuide(pad);
+}
+/* Settings + Lenovo Vantage get the parts explorer and the guide */
+var _settingsBuilder=BUILDERS.settings;
+BUILDERS.settings=function(win){_settingsBuilder(win);addPartsGuide(win,".setRow")};
+var _vantageBuilder=BUILDERS.vantage;
+BUILDERS.vantage=function(win){_vantageBuilder(win);addPartsGuide(win,".heroBand")};
+/* Get Help points to both */
+var _helpBuilder=BUILDERS.help;
+BUILDERS.help=function(win){
+ _helpBuilder(win);
+ var pad=$(".pad",win.body);if(!pad)return;
+ pad.insertAdjacentHTML("beforeend",
+  '<div class="card" style="margin-top:14px"><h3 class="sec">🔩 Laptop parts &amp; how-to-use guide</h3>'+
+  '<p class="muted" style="margin:0 0 12px;line-height:1.65">Processor, RAM, SSD, graphics, screen, battery, ports and Windows explained with a tappable laptop diagram, plus a 10-step beginner guide. Find them inside Settings and Lenovo Vantage.</p>'+
+  '<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn primary" data-a="parts-settings">Parts in Settings</button>'+
+  '<button type="button" class="btn" data-a="guide-vantage">Guide in Lenovo Vantage</button></div></div>');
+ $('[data-a=parts-settings]',pad).addEventListener("click",function(){openApp("settings","parts")});
+ $('[data-a=guide-vantage]',pad).addEventListener("click",function(){openApp("vantage","guide")});
+};
+/* openApp("settings","parts") / openApp("vantage","guide") scrolls there */
+var _openAppParts=openApp;
+openApp=function(id,arg){
+ var w=_openAppParts(id,arg);
+ if(w&&(id==="settings"||id==="vantage")&&(arg==="parts"||arg==="guide")){
+  setTimeout(function(){scrollToSection(w,arg)},90);
+ }
+ return w;
+};
+/* Welcome file mentions the new sections */
+if(FOLDERS.Documents.children[0]&&FOLDERS.Documents.children[0].content.indexOf("Laptop parts explained")<0){
+ FOLDERS.Documents.children[0].content+=
+  "\n\nLaptop parts explained + how to use your laptop guide:\n"+
+  "Open Settings or Lenovo Vantage and tap “Laptop parts explained” or “How to use your laptop”. "+
+  "Processor (brain), RAM (desk), SSD (cupboard), graphics, screen, battery, ports and Windows — tap each part on the diagram.";
+ FOLDERS.Documents.children[0].size=new Blob([FOLDERS.Documents.children[0].content]).size;
+}
 </script>
 
 </body>
