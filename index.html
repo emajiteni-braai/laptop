@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="description" content="Lenovo laptop, Windows 12 — every app opens full screen with big tap buttons: APKPure sits big at the top of the Play Store with real APK downloads for Kick, Streamlabs, YouTube, WhatsApp and TikTok, Play Store downloads install onto the desktop, the real Kick website fills the screen, YouTube plays inside the laptop browser, no top bar.">
+<meta name="description" content="Lenovo laptop, Windows 12 — every app opens full screen with big tap buttons: Beat Studio (FL-style) installed first on the desktop — make beats, record your voice, export WAV, plus the official Image-Line FL Studio trial download, APKPure big in the Play Store with real APK downloads, Play Store downloads install onto the desktop, YouTube plays inside the laptop browser, no top bar.">
 <meta name="theme-color" content="#0a2a5e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5020,5 +5020,717 @@ openInsideLaptop=function(url){
  return _openInsideApkOff(url);
 };
 </script>
+<style>
+/* ===== FL Studio beat maker — big, dark, orange, easy to tap ===== */
+.flWrap{background:#171b17;color:#f2f4ee;min-height:100%;font-size:15px}
+.flTop{position:sticky;top:0;z-index:6;background:linear-gradient(180deg,#262d24,#1b211a);border-bottom:2px solid #ff7a1a;padding:14px 16px;box-shadow:0 10px 28px rgba(0,0,0,.45)}
+.flTitleRow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.flTitleRow .tile{width:64px;height:64px;border-radius:17px;display:grid;place-items:center;flex:0 0 auto}
+.flTitleRow .tile svg{width:42px;height:42px}
+.flTitleRow h3{margin:0;font-size:30px;line-height:1.05}
+.flTitleRow p{margin:4px 0 0;color:#c8d2c2;font-size:14px;line-height:1.45;max-width:640px}
+.flTransport{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.flBtn{min-height:60px;padding:13px 24px;border-radius:30px;border:2px solid #4a5548;background:#2c352b;color:#fff;font-size:16.5px;font-weight:750;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;cursor:pointer}
+.flBtn:hover{background:#39453a}
+.flBtn:disabled{opacity:.5;cursor:default}
+.flPlay{background:#35c759;border-color:#7be495;color:#06280f;min-width:150px;font-size:19px}
+.flPlay.playing{background:#ffcf3f;border-color:#ffe58a;color:#3a2a00}
+.flExport{background:#ff7a1a;border-color:#ffb27a;color:#2a1200}
+.flBtn.flExport:hover{background:#ff8c38}
+.flBtn.flPlay:hover{background:#4ad96e}
+.flBtn.flPlay.playing:hover{background:#ffd95e}
+.flBtn.flRec:hover{background:#4a2828}
+.flBtn.flRec.recording:hover{background:#f22236}
+.flRec{background:#3a2020;border-color:#8a4a4a}
+.flRec.recording{background:#e81123;border-color:#ff8a94;color:#fff;animation:flPulse 1s ease-in-out infinite}
+@keyframes flPulse{50%{box-shadow:0 0 0 7px rgba(232,17,35,.28)}}
+@media (prefers-reduced-motion:reduce){.flRec.recording{animation:none}}
+.flCtl{display:flex;align-items:center;gap:8px;background:#222922;border:1px solid #414d40;border-radius:16px;padding:8px 12px;min-height:60px}
+.flCtl label{font-size:12.5px;font-weight:700;color:#c8d2c2;letter-spacing:.4px}
+.flCtl b{font-size:19px;min-width:52px;text-align:center;color:#ffb27a}
+.flCtl input[type=range]{width:128px;min-height:44px;accent-color:#ff7a1a}
+.flCtl select,.flCtl input[type=text]{min-height:46px;border-radius:12px;border:1px solid #556355;background:#141914;color:#fff;padding:8px 12px;font-size:15px;font-family:inherit}
+.flName{flex:1;min-width:min(230px,100%)}
+.flName input{flex:1;min-width:0;width:100%}
+.flSection{padding:18px 16px 6px}
+.flSection>h4{margin:0;font-size:21px}
+.flSection>p{margin:5px 0 13px;color:#c8d2c2;line-height:1.55;font-size:14px}
+.flPresets{display:flex;gap:10px;flex-wrap:wrap}
+.flPreset{min-height:58px;padding:12px 22px;border-radius:29px;border:2px solid #4a5548;background:#242c23;color:#fff;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer}
+.flPreset.on{background:#ff7a1a;border-color:#ffb27a;color:#2a1200}
+.flRack{background:#20261f;border:1px solid #3d483c;border-radius:18px;padding:12px;overflow:hidden}
+.flRow{display:grid;grid-template-columns:128px 46px repeat(16,minmax(0,1fr));gap:5px;align-items:stretch;margin-bottom:6px}
+.flRow:last-child{margin-bottom:0}
+.flChan{min-height:54px;border-radius:12px;border:1px solid #465346;background:#2b342a;color:#fff;font-weight:750;font-size:14.5px;font-family:inherit;padding:6px 8px;text-align:left;cursor:pointer;display:flex;align-items:center;gap:8px;min-width:0}
+.flChan i{width:13px;height:13px;border-radius:50%;flex:0 0 auto}
+.flChan span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.flMute{min-height:54px;border-radius:12px;border:1px solid #465346;background:#242c23;color:#c8d2c2;font-weight:800;font-family:inherit;cursor:pointer}
+.flMute.on{background:#e81123;border-color:#ff8a94;color:#fff}
+.flStep{min-height:54px;border-radius:10px;border:1px solid #39453a;background:#313a30;padding:0;cursor:pointer;position:relative}
+.flStep.beat{background:#3a463a}
+.flStep.on{background:var(--flc,#ff7a1a);border-color:#fff3;box-shadow:inset 0 -7px 0 rgba(0,0,0,.22)}
+.flStep.now{outline:3px solid #fff;outline-offset:-3px}
+.flHead{display:grid;grid-template-columns:128px 46px repeat(16,minmax(0,1fr));gap:5px;margin-bottom:7px;color:#93a58f;font-size:12px;font-weight:700;text-align:center}
+.flHead span.now{color:#fff;background:#ff7a1a;border-radius:8px}
+.flRoll{background:#20261f;border:1px solid #3d483c;border-radius:18px;padding:12px;overflow:hidden}
+.flNoteRow{display:grid;grid-template-columns:56px repeat(16,minmax(0,1fr));gap:5px;margin-bottom:5px;align-items:stretch}
+.flNoteRow:last-child{margin-bottom:0}
+.flNoteName{display:flex;align-items:center;justify-content:center;font-weight:800;color:#ffb27a;background:#2b342a;border-radius:10px;min-height:42px;font-size:13.5px}
+.flNote{min-height:42px;border-radius:9px;border:1px solid #39453a;background:#2c352b;padding:0;cursor:pointer}
+.flNote.beat{background:#354035}
+.flNote.on{background:#35c759;border-color:#b8ffd0;box-shadow:inset 0 -6px 0 rgba(0,0,0,.22)}
+.flNote.now{outline:3px solid #fff;outline-offset:-3px}
+.flPanel{background:#222922;border:1px solid #3d483c;border-radius:18px;padding:18px;margin:0 16px 16px}
+.flPanel h4{margin:0 0 6px;font-size:20px}
+.flPanel p{color:#c8d2c2;line-height:1.6;margin:0 0 13px;font-size:14.5px}
+.flBtnRow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.flStatus{font-weight:700;color:#9be7ae;line-height:1.55;margin-top:12px;min-height:24px}
+.flStatus.warn{color:#ffd166}
+.flVoice audio{width:100%;margin-top:12px;min-height:54px}
+.flOfficial{border-color:#7a4a22;background:linear-gradient(135deg,#2b2118,#222922)}
+.flOfficial .flBtn{background:#fff;color:#8a3d00;border-color:#fff}
+.psFlBanner{margin:16px 18px 2px;border-radius:22px;padding:24px;color:#fff;display:flex;gap:20px;flex-wrap:wrap;align-items:center;background:linear-gradient(120deg,#3a1c00,#c24e00 58%,#ff7a1a);box-shadow:0 18px 40px rgba(200,90,0,.35)}
+.psFlBanner .tile{width:92px;height:92px;border-radius:24px;display:grid;place-items:center;flex:0 0 auto;background:rgba(255,255,255,.16)!important;border:2px solid rgba(255,255,255,.55)}
+.psFlBanner .tile svg{width:60px;height:60px}
+.psFlBanner .grow{flex:1;min-width:min(300px,100%)}
+.psFlBanner h3{margin:0;font-size:32px;line-height:1.1}
+.psFlBanner p{margin:7px 0 0;font-size:15.5px;line-height:1.55;color:#fff0e2;max-width:640px}
+.psFlBtns{display:flex;gap:11px;flex-wrap:wrap;margin-top:16px}
+.psFlBtns .btn,.psFlBtns a.btn{min-height:64px;padding:15px 30px;border-radius:32px;font-size:17px;font-weight:800;text-decoration:none}
+.psFlBtns .flWhite{background:#fff;color:#8a3d00;border-color:#fff}
+.psFlBtns .flDark{background:#2a1200;color:#fff;border-color:rgba(255,255,255,.5)}
+@media (max-width:700px){[data-tb="flstudio"]{display:none}}
+@media (max-width:640px){
+ .flRow,.flHead{grid-template-columns:86px 38px repeat(16,minmax(0,1fr));gap:3px}
+ .flChan{font-size:12.5px;padding:5px}.flChan i{width:10px;height:10px}
+ .flStep,.flChan,.flMute{min-height:48px}
+ .flNoteRow{grid-template-columns:44px repeat(16,minmax(0,1fr));gap:3px}
+ .flTitleRow h3{font-size:25px}.flCtl input[type=range]{width:104px}
+ .psFlBanner h3{font-size:26px}.psFlBanner .tile{width:78px;height:78px}
+}
+</style>
+<script>
+"use strict";
+/* ===== FL Studio beat maker — installed on Iviwe's laptop =====
+   Iviwe asked: download FL Studio, install it on the laptop, make
+   beats, sing, export them — the real one.
+   Honest how-it-works:
+   - The real Image-Line FL Studio is a ~1 GB Windows/Mac program; it
+     cannot run inside a phone web page, and cracked APKs are unsafe.
+     The app links to Image-Line's official free trial download for a
+     real Windows/Mac computer.
+   - Inside THIS laptop, a working beat studio is installed (first
+     desktop icon, Start, Play Store, Downloads, saved after reload):
+     channel rack, piano-roll melody, amapiano/afrobeat/trap/house/
+     gqom presets, tempo + swing, record your singing over the beat
+     with the phone microphone (or upload a voice file), then export
+     a real WAV song file to Downloads / Music / your phone. */
+ICON.flstudio=svg('<path d="M4 15.5c2.4-6.5 4.8-9.8 7.2-9.8 1.8 0 2.4 2 3.5 2 1.6 0 2.7-2.4 5.3-2.4" stroke-width="2.5"/><path d="M9.5 20.5V8.2l9-2v11.6" stroke-width="2.2"/><circle cx="6.8" cy="20.5" r="2.7" fill="#fff" stroke="none"/><circle cx="15.8" cy="17.8" r="2.7" fill="#fff" stroke="none"/>');
+APPS.flstudio={name:"Beat Studio",icon:"flstudio",color:"linear-gradient(150deg,#ff9a3d,#c24e00)",
+ desc:"FL-style beat maker: make beats and sing with a channel rack, piano-roll melody, amapiano / afrobeat / trap / house / gqom presets, record your voice over the beat and export a real WAV song. Includes the official Image-Line FL Studio trial download for a real Windows/Mac computer."};
+WIN_SIZE.flstudio=[1040,680];
+var FL_OFFICIAL="https://www.image-line.com/fl-studio/download";
+PLAY_CATALOG.splice(1,0,{id:"flstudio",cat:"Creative",size:18,dev:"Laptop Studio",
+ feat:["Channel rack: kick, clap, hats, shaker, log drum, bass and piano chords",
+  "Piano-roll melody + amapiano, afrobeat, trap, house and gqom presets",
+  "Record your singing over the beat with your phone microphone",
+  "Export a real WAV song to Downloads, Music and your phone",
+  "Official Image-Line FL Studio free trial link for Windows/Mac"]});
+
+var FL_CHANNELS=[
+ {id:"kick",name:"Kick",color:"#ff7a1a"},
+ {id:"clap",name:"Clap",color:"#ffd166"},
+ {id:"hat",name:"Hi-hat",color:"#7dd7ff"},
+ {id:"shaker",name:"Shaker",color:"#c8b6ff"},
+ {id:"log",name:"Log drum",color:"#35c759"},
+ {id:"bass",name:"Bass",color:"#ff5d8f"},
+ {id:"piano",name:"Piano",color:"#f2f4ee"}
+];
+function flSteps(s){return s.split("").map(function(c){return c==="x"||c==="1"})}
+var FL_PRESETS={
+ "Amapiano":{bpm:112,swing:8,
+  steps:{kick:"x...x...x...x...",clap:"....x.......x...",hat:"..x...x...x...x.",shaker:"xxxxxxxxxxxxxxxx",log:"x..x..x...x.x...",bass:"x......x..x.....",piano:"x.......x......."},
+  bassNotes:[33,33,33,33,33,33,36,33,31,31,31,31,38,38,36,33],
+  melody:[69,0,0,72,0,0,69,0,67,0,64,0,0,67,0,0]},
+ "Afrobeat":{bpm:105,swing:12,
+  steps:{kick:"x..x..x...x.....",clap:"....x.......x...",hat:"..x...x...x...x.",shaker:"xxxxxxxxxxxxxxxx",log:"......x.......x.",bass:"x..x....x..x....",piano:"x.x...x.x.x...x."},
+  bassNotes:[33,33,36,33,33,33,38,36,31,31,34,31,36,36,38,36],
+  melody:[72,0,69,0,67,0,69,0,72,0,74,0,72,0,69,0]},
+ "Trap":{bpm:140,swing:0,
+  steps:{kick:"x.......x.x.....",clap:"........x.......",hat:"xxxxxxxxxxxxxxxx",shaker:"................",log:"................",bass:"x.......x.......",piano:"x..............."},
+  bassNotes:[33,33,33,33,33,33,33,33,31,31,31,31,29,29,31,31],
+  melody:[76,0,0,74,0,0,72,0,0,0,69,0,0,67,0,0]},
+ "House":{bpm:124,swing:0,
+  steps:{kick:"x...x...x...x...",clap:"....x.......x...",hat:"..x...x...x...x.",shaker:"x.x.x.x.x.x.x.x.",log:"................",bass:"..x...x...x...x.",piano:"....x.......x..."},
+  bassNotes:[33,33,33,33,33,33,33,33,31,31,31,31,36,36,36,36],
+  melody:[0,0,69,0,0,0,72,0,0,0,69,0,0,67,0,0]},
+ "Gqom":{bpm:122,swing:4,
+  steps:{kick:"x..x....x..x....",clap:"......x.......x.",hat:"x.x.x.x.x.x.x.x.",shaker:"..x...x...x...x.",log:"x...x..x....x...",bass:"x.....x...x.....",piano:"..x.......x....."},
+  bassNotes:[33,33,33,36,33,33,38,36,31,31,31,34,36,36,38,36],
+  melody:[69,0,0,0,67,0,69,0,0,0,64,0,67,0,0,0]},
+ "Empty":{bpm:120,swing:0,
+  steps:{kick:"................",clap:"................",hat:"................",shaker:"................",log:"................",bass:"................",piano:"................"},
+  bassNotes:[33,33,33,33,33,33,33,33,31,31,31,31,36,36,36,36],
+  melody:[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}
+};
+var FL_STATE={name:"My Beat",bpm:112,swing:8,master:0.85,bars:4,preset:"Amapiano",
+ steps:{},melody:[],bassNotes:[],muted:{},melodySound:"pluck",vocalVol:0.95};
+function flLoadPreset(name){
+ var p=FL_PRESETS[name];if(!p)return;
+ FL_STATE.preset=name;FL_STATE.bpm=p.bpm;FL_STATE.swing=p.swing;
+ FL_CHANNELS.forEach(function(c){FL_STATE.steps[c.id]=flSteps(p.steps[c.id])});
+ FL_STATE.melody=p.melody.slice();FL_STATE.bassNotes=p.bassNotes.slice();
+ FL_STATE.muted={};
+}
+flLoadPreset("Amapiano");
+var FL_VOCAL={buffer:null,blob:null,url:"",name:""};
+function flMidi(m){return 440*Math.pow(2,(m-69)/12)}
+var FL_CHORDS=[[57,60,64],[53,57,60],[55,60,64],[55,59,62]]; /* Am F C G */
+function flNoise(ctx){
+ if(!ctx._flNoise){
+  var len=ctx.sampleRate,buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0);
+  for(var i=0;i<len;i++)d[i]=Math.random()*2-1;
+  ctx._flNoise=buf;
+ }
+ return ctx._flNoise;
+}
+function flEnv(ctx,dest,time,peak,dur){
+ var g=ctx.createGain();
+ g.gain.setValueAtTime(0.0001,time);
+ g.gain.exponentialRampToValueAtTime(Math.max(peak,0.0002),time+0.008);
+ g.gain.exponentialRampToValueAtTime(0.0001,time+dur);
+ g.connect(dest);return g;
+}
+function flTone(ctx,dest,type,freqFrom,freqTo,time,peak,dur){
+ var o=ctx.createOscillator(),g=flEnv(ctx,dest,time,peak,dur);
+ o.type=type;o.frequency.setValueAtTime(freqFrom,time);
+ if(freqTo&&freqTo!==freqFrom)o.frequency.exponentialRampToValueAtTime(Math.max(freqTo,1),time+Math.min(dur,0.28));
+ o.connect(g);o.start(time);o.stop(time+dur+0.05);
+}
+function flNoiseHit(ctx,dest,filterType,freq,q,time,peak,dur){
+ var src=ctx.createBufferSource();src.buffer=flNoise(ctx);
+ src.loop=true;src.playbackRate.value=0.9+Math.random()*0.2;
+ var f=ctx.createBiquadFilter();f.type=filterType;f.frequency.value=freq;f.Q.value=q||0.8;
+ var g=flEnv(ctx,dest,time,peak,dur);
+ src.connect(f);f.connect(g);src.start(time,Math.random()*0.4);src.stop(time+dur+0.05);
+}
+function flPlayChannel(ctx,dest,id,time,step,bar,stepDur){
+ if(FL_STATE.muted[id])return;
+ if(id==="kick"){
+  flTone(ctx,dest,"sine",155,44,time,0.95,0.34);
+  flNoiseHit(ctx,dest,"lowpass",900,0.6,time,0.16,0.05);
+ }else if(id==="clap"){
+  [0,0.018,0.036].forEach(function(off){
+   flNoiseHit(ctx,dest,"bandpass",1350,1.4,time+off,0.34,0.13);
+  });
+  flNoiseHit(ctx,dest,"bandpass",1100,1.1,time+0.05,0.2,0.22);
+ }else if(id==="hat"){
+  flNoiseHit(ctx,dest,"highpass",7600,0.7,time,step%4===2?0.2:0.13,step%4===2?0.11:0.045);
+ }else if(id==="shaker"){
+  flNoiseHit(ctx,dest,"bandpass",6200,0.9,time,step%2?0.1:0.055,0.09);
+ }else if(id==="log"){
+  var offs=[0,0,3,0,5,3,0,7,0,3,5,0,7,5,3,0];
+  var f=flMidi(50+offs[step%16]);
+  flTone(ctx,dest,"sine",f*1.7,f,time,0.55,0.38);
+  flTone(ctx,dest,"triangle",f*2.02,f*1.98,time,0.14,0.2);
+ }else if(id==="bass"){
+  var note=FL_STATE.bassNotes[step%16]||33;
+  var bf=flMidi(note),o=ctx.createOscillator(),flt=ctx.createBiquadFilter();
+  o.type="sawtooth";o.frequency.value=bf;
+  flt.type="lowpass";flt.frequency.setValueAtTime(720,time);
+  flt.frequency.exponentialRampToValueAtTime(220,time+stepDur*1.6);
+  var g=flEnv(ctx,dest,time,0.34,Math.max(stepDur*1.9,0.24));
+  o.connect(flt);flt.connect(g);o.start(time);o.stop(time+stepDur*2+0.05);
+  flTone(ctx,dest,"sine",bf,bf,time,0.3,Math.max(stepDur*1.7,0.22));
+ }else if(id==="piano"){
+  var chord=FL_CHORDS[((bar||0)%4+4)%4];
+  chord.forEach(function(m,i){
+   flTone(ctx,dest,"triangle",flMidi(m),flMidi(m),time+i*0.012,0.13,0.95);
+   flTone(ctx,dest,"sine",flMidi(m)*2,flMidi(m)*2,time+i*0.012,0.035,0.5);
+  });
+ }
+}
+function flPlayMelody(ctx,dest,midi,time){
+ if(!midi||FL_STATE.muted.melody)return;
+ var f=flMidi(midi);
+ if(FL_STATE.melodySound==="piano"){
+  flTone(ctx,dest,"triangle",f,f,time,0.26,0.9);
+  flTone(ctx,dest,"sine",f*2,f*2,time,0.06,0.45);
+ }else{
+  flTone(ctx,dest,"square",f,f,time,0.11,0.34);
+  flTone(ctx,dest,"triangle",f,f,time,0.24,0.5);
+ }
+}
+function flScheduleStep(ctx,dest,step,bar,time,stepDur){
+ FL_CHANNELS.forEach(function(c){
+  if(FL_STATE.steps[c.id]&&FL_STATE.steps[c.id][step])flPlayChannel(ctx,dest,c.id,time,step,bar,stepDur);
+ });
+ flPlayMelody(ctx,dest,FL_STATE.melody[step],time);
+}
+
+BUILDERS.flstudio=function(win){
+ var ac=null,master=null,playing=false,schedTimer=null,rafId=null;
+ var curStep=0,curBar=0,nextTime=0,queue=[];
+ var recorder=null,recChunks=[],recStream=null,recTimer=null,recStart=0;
+ var NOTES=[[76,"E5"],[74,"D5"],[72,"C5"],[69,"A4"],[67,"G4"],[64,"E4"],[62,"D4"],[60,"C4"]];
+ win.body.innerHTML='<div class="flWrap">'+
+  '<div class="flTop"><div class="flTitleRow">'+tile("flstudio")+
+   '<div style="flex:1;min-width:min(300px,100%)"><h3>Beat Studio — FL-style Beat Maker<\/h3>'+
+   '<p>Make a beat, sing over it, export your song. Tap the orange steps, press Play, then Record voice.<\/p><\/div><\/div>'+
+   '<div class="flTransport">'+
+    '<button type="button" class="flBtn flPlay" data-a="play">▶ Play beat<\/button>'+
+    '<button type="button" class="flBtn" data-a="stop">■ Stop<\/button>'+
+    '<button type="button" class="flBtn flRec" data-a="record">● Record voice<\/button>'+
+    '<button type="button" class="flBtn flExport" data-a="export">⬇ Export song WAV<\/button>'+
+   '<\/div>'+
+   '<div class="flTransport" style="margin-top:10px">'+
+    '<span class="flCtl flName"><label for="flName">SONG<\/label><input type="text" id="flName" data-a="name" value="'+esc(FL_STATE.name)+'" aria-label="Song name"><\/span>'+
+    '<span class="flCtl"><label>TEMPO<\/label><input type="range" data-a="bpm" min="60" max="180" step="1" value="'+FL_STATE.bpm+'" aria-label="Tempo BPM"><b data-a="bpmLab">'+FL_STATE.bpm+' BPM<\/b><\/span>'+
+    '<span class="flCtl"><label>SWING<\/label><input type="range" data-a="swing" min="0" max="30" step="1" value="'+FL_STATE.swing+'" aria-label="Swing percent"><b data-a="swingLab">'+FL_STATE.swing+'%<\/b><\/span>'+
+    '<span class="flCtl"><label>VOLUME<\/label><input type="range" data-a="master" min="0" max="100" step="1" value="'+Math.round(FL_STATE.master*100)+'" aria-label="Master volume"><\/span>'+
+   '<\/div><\/div>'+
+
+  '<div class="flSection"><h4>1 · Pick a style<\/h4><p>Start with a ready beat, then change any steps you like. Amapiano has the log drum ready for you.<\/p>'+
+   '<div class="flPresets" data-a="presets"><\/div><\/div>'+
+
+  '<div class="flSection"><h4>2 · Channel rack — tap steps to make your beat<\/h4>'+
+   '<p>Each row is an instrument. Tap a name to hear it. Tap steps on/off. M mutes a row. Numbers 1–16 are the beat steps.<\/p>'+
+   '<div class="flRack" data-a="rack"><\/div><\/div>'+
+
+  '<div class="flSection"><h4>3 · Piano roll — tap notes for your melody<\/h4>'+
+   '<p>One melody note per step. Tap the same note again to remove it.<\/p>'+
+   '<div class="flBtnRow" style="margin-bottom:12px">'+
+    '<button type="button" class="flPreset" data-a="soundPluck">Pluck sound<\/button>'+
+    '<button type="button" class="flPreset" data-a="soundPiano">Piano sound<\/button>'+
+    '<button type="button" class="flPreset" data-a="clearMelody">Clear melody<\/button>'+
+   '<\/div><div class="flRoll" data-a="roll"><\/div><\/div>'+
+
+  '<div class="flSection"><h4>4 · Sing over your beat<\/h4><p>Use earphones if you can, so the beat does not echo into the microphone. Recording starts the beat from the beginning — sing, then tap Stop recording.<\/p><\/div>'+
+  '<div class="flPanel flVoice">'+
+   '<div class="flBtnRow"><button type="button" class="flBtn flRec" data-a="record2">● Record my voice<\/button>'+
+   '<label class="flBtn" style="cursor:pointer">⬆ Upload voice file<input type="file" data-a="voiceFile" accept="audio/*" hidden><\/label>'+
+   '<button type="button" class="flBtn" data-a="deleteVoice" hidden>Delete voice<\/button><\/div>'+
+   '<div class="flStatus" data-a="voiceStatus">No voice recorded yet. Your beat can still export on its own.<\/div>'+
+   '<div data-a="voicePlayer"><\/div>'+
+   '<div class="flCtl" style="margin-top:12px;max-width:420px"><label>VOICE VOLUME<\/label>'+
+   '<input type="range" data-a="vocalVol" min="0" max="130" step="1" value="'+Math.round(FL_STATE.vocalVol*100)+'" aria-label="Voice volume"><b data-a="vocalLab">'+Math.round(FL_STATE.vocalVol*100)+'%<\/b><\/div>'+
+  '<\/div>'+
+
+  '<div class="flSection"><h4>5 · Export your song<\/h4><p>Export makes a real WAV file of your beat (plus your voice if you recorded) and saves it to Downloads, Music and your phone.<\/p><\/div>'+
+  '<div class="flPanel">'+
+   '<div class="flBtnRow"><span class="flCtl"><label>BEAT LOOPS<\/label><select data-a="bars" aria-label="Beat loops for export">'+
+    [1,2,4,8,16].map(function(n){return '<option value="'+n+'"'+(FL_STATE.bars===n?" selected":"")+'>'+n+(n===1?" loop":" loops")+"<\/option>"}).join("")+
+   '<\/select><\/span>'+
+   '<button type="button" class="flBtn flExport" data-a="export2">⬇ Export song WAV<\/button>'+
+   '<button type="button" class="flBtn" data-a="saveProject">Save beat file<\/button>'+
+   '<label class="flBtn" style="cursor:pointer">Open beat file<input type="file" data-a="projectFile" accept=".json,application/json" hidden><\/label>'+
+   '<\/div><div class="flStatus" data-a="exportStatus"><\/div><\/div>'+
+
+  '<div class="flPanel flOfficial"><h4>Real FL Studio for a Windows / Mac computer<\/h4>'+
+   '<p>The full Image-Line FL Studio program is about 1 GB and runs on Windows or Mac — it cannot run inside this phone laptop page, so no fake copy is pretending here. '+
+   'Image-Line gives the real program as a free trial (make and export music; saved projects need a licence to reopen). '+
+   'On this laptop you already have a working beat studio above: make beats, record your singing and export WAV songs now.<\/p>'+
+   '<div class="flBtnRow"><a class="flBtn" data-real-site="1" target="_blank" rel="noopener noreferrer" href="'+FL_OFFICIAL+'">⬇ Official FL Studio trial — Image-Line ↗<\/a><\/div>'+
+  '<\/div><div style="height:14px"><\/div><\/div>';
+
+ function q(s){return $(s,win.body)}
+ function qa(s){return $$(s,win.body)}
+ function setStatus(sel,msg,warn){var el=q(sel);if(el){el.textContent=msg;el.classList.toggle("warn",!!warn)}}
+ function ensureCtx(){
+  if(!ac){
+   var AC=window.AudioContext||window.webkitAudioContext;
+   if(!AC)return null;
+   ac=new AC();
+   var comp=ac.createDynamicsCompressor();
+   master=ac.createGain();master.gain.value=FL_STATE.master;
+   master.connect(comp);comp.connect(ac.destination);
+  }
+  if(ac.state==="suspended")ac.resume();
+  return ac;
+ }
+ function stepDur(){return 60/FL_STATE.bpm/4}
+ function renderPresets(){
+  q('[data-a=presets]').innerHTML=Object.keys(FL_PRESETS).map(function(n){
+   return '<button type="button" class="flPreset'+(FL_STATE.preset===n?" on":"")+'" data-preset="'+esc(n)+'">'+esc(n)+"<\/button>";
+  }).join("");
+  qa("[data-preset]").forEach(function(b){b.addEventListener("click",function(){
+   flLoadPreset(b.getAttribute("data-preset"));syncControls();renderAll();
+   toast("Beat loaded 🎧",FL_STATE.preset+" at "+FL_STATE.bpm+" BPM. Press Play beat.");
+  })});
+ }
+ function renderRack(){
+  var html='<div class="flHead"><span style="text-align:left">Instrument<\/span><span>M<\/span>'+
+   Array.prototype.map.call({length:16},function(_,i){return '<span data-flcol="'+i+'">'+(i+1)+"<\/span>"}).join("")+"<\/div>";
+  html+=FL_CHANNELS.map(function(c){
+   var steps=FL_STATE.steps[c.id].map(function(on,i){
+    return '<button type="button" class="flStep'+(i%4===0?" beat":"")+(on?" on":"")+'" data-flcol="'+i+'" data-chan="'+c.id+'" data-step="'+i+
+     '" style="--flc:'+c.color+'" aria-pressed="'+on+'" aria-label="'+esc(c.name)+" step "+(i+1)+(on?" on":" off")+'"><\/button>';
+   }).join("");
+   return '<div class="flRow"><button type="button" class="flChan" data-preview="'+c.id+'" aria-label="Hear '+esc(c.name)+'"><i style="background:'+c.color+'"><\/i><span>'+esc(c.name)+"<\/span><\/button>"+
+    '<button type="button" class="flMute'+(FL_STATE.muted[c.id]?" on":"")+'" data-mute="'+c.id+'" aria-pressed="'+!!FL_STATE.muted[c.id]+'" aria-label="Mute '+esc(c.name)+'">M<\/button>'+steps+"<\/div>";
+  }).join("");
+  q('[data-a=rack]').innerHTML=html;
+  qa("[data-chan]").forEach(function(b){b.addEventListener("click",function(){
+   var id=b.getAttribute("data-chan"),i=+b.getAttribute("data-step");
+   FL_STATE.steps[id][i]=!FL_STATE.steps[id][i];FL_STATE.preset="Custom";
+   renderPresets();renderRack();highlightStep(playing?lastShown:-1);
+   if(FL_STATE.steps[id][i])preview(id,i);
+  })});
+  qa("[data-preview]").forEach(function(b){b.addEventListener("click",function(){preview(b.getAttribute("data-preview"),0)})});
+  qa("[data-mute]").forEach(function(b){b.addEventListener("click",function(){
+   var id=b.getAttribute("data-mute");FL_STATE.muted[id]=!FL_STATE.muted[id];renderRack();highlightStep(playing?lastShown:-1);
+  })});
+ }
+ function renderRoll(){
+  q('[data-a=roll]').innerHTML=NOTES.map(function(n){
+   var cells=FL_STATE.melody.map(function(m,i){
+    var on=m===n[0];
+    return '<button type="button" class="flNote'+(i%4===0?" beat":"")+(on?" on":"")+'" data-flcol="'+i+'" data-note="'+n[0]+'" data-step="'+i+
+     '" aria-pressed="'+on+'" aria-label="Melody '+n[1]+" step "+(i+1)+(on?" on":" off")+'"><\/button>';
+   }).join("");
+   return '<div class="flNoteRow"><span class="flNoteName">'+n[1]+"<\/span>"+cells+"<\/div>";
+  }).join("");
+  qa("[data-note]").forEach(function(b){b.addEventListener("click",function(){
+   var midi=+b.getAttribute("data-note"),i=+b.getAttribute("data-step");
+   FL_STATE.melody[i]=FL_STATE.melody[i]===midi?0:midi;FL_STATE.preset="Custom";
+   renderPresets();renderRoll();highlightStep(playing?lastShown:-1);
+   if(FL_STATE.melody[i]&&ensureCtx())flPlayMelody(ac,master,midi,ac.currentTime+0.02);
+  })});
+  q('[data-a=soundPluck]').classList.toggle("on",FL_STATE.melodySound==="pluck");
+  q('[data-a=soundPiano]').classList.toggle("on",FL_STATE.melodySound==="piano");
+ }
+ function renderVoice(){
+  var has=!!FL_VOCAL.buffer;
+  q('[data-a=deleteVoice]').hidden=!has;
+  q('[data-a=voicePlayer]').innerHTML=has&&FL_VOCAL.url?
+   '<audio controls src="'+FL_VOCAL.url+'" aria-label="Your recorded voice"><\/audio>':"";
+  if(has)setStatus('[data-a=voiceStatus]',
+   "Voice ready: "+FL_VOCAL.name+" ("+FL_VOCAL.buffer.duration.toFixed(1)+" seconds). Export will mix your voice with the beat.");
+ }
+ function syncControls(){
+  q('[data-a=name]').value=FL_STATE.name;
+  q('[data-a=bpm]').value=FL_STATE.bpm;q('[data-a=bpmLab]').textContent=FL_STATE.bpm+" BPM";
+  q('[data-a=swing]').value=FL_STATE.swing;q('[data-a=swingLab]').textContent=FL_STATE.swing+"%";
+  q('[data-a=master]').value=Math.round(FL_STATE.master*100);
+  q('[data-a=bars]').value=String(FL_STATE.bars);
+  q('[data-a=vocalVol]').value=Math.round(FL_STATE.vocalVol*100);
+  q('[data-a=vocalLab]').textContent=Math.round(FL_STATE.vocalVol*100)+"%";
+ }
+ function renderAll(){renderPresets();renderRack();renderRoll();renderVoice()}
+ function preview(id,step){
+  if(!ensureCtx()){toast("No sound","Audio is not available in this browser.");return}
+  var was=FL_STATE.muted[id];FL_STATE.muted[id]=false;
+  flPlayChannel(ac,master,id,ac.currentTime+0.02,step||0,0,stepDur());
+  FL_STATE.muted[id]=was;
+ }
+ var lastShown=-1;
+ function highlightStep(step){
+  lastShown=step;
+  qa("[data-flcol]").forEach(function(el){
+   el.classList.toggle("now",+el.getAttribute("data-flcol")===step);
+  });
+ }
+ function scheduler(){
+  if(!playing||!ac)return;
+  while(nextTime<ac.currentTime+0.14){
+   var swingOff=(curStep%2===1)?stepDur()*(FL_STATE.swing/100):0;
+   flScheduleStep(ac,master,curStep,curBar,nextTime+swingOff,stepDur());
+   queue.push({step:curStep,time:nextTime+swingOff});
+   nextTime+=stepDur();curStep++;
+   if(curStep>=16){curStep=0;curBar++}
+  }
+ }
+ function drawLoop(){
+  if(!playing)return;
+  if(ac){
+   var shown=-1;
+   while(queue.length&&queue[0].time<=ac.currentTime){shown=queue.shift().step}
+   if(shown>=0&&shown!==lastShown)highlightStep(shown);
+  }
+  rafId=requestAnimationFrame(drawLoop);
+ }
+ function play(fromStart){
+  if(!ensureCtx()){toast("No sound","Audio is not available in this browser.");return false}
+  if(playing&&!fromStart){pause();return true}
+  if(fromStart||!playing){curStep=0;curBar=0;queue=[];nextTime=ac.currentTime+0.08}
+  playing=true;
+  clearInterval(schedTimer);schedTimer=setInterval(scheduler,25);scheduler();
+  cancelAnimationFrame(rafId);drawLoop();
+  syncPlayBtn();return true;
+ }
+ function pause(){
+  playing=false;clearInterval(schedTimer);cancelAnimationFrame(rafId);queue=[];syncPlayBtn();
+ }
+ function stopAll(){
+  pause();curStep=0;curBar=0;highlightStep(-1);
+ }
+ function syncPlayBtn(){
+  var b=q('[data-a=play]');
+  b.textContent=playing?"⏸ Pause beat":"▶ Play beat";
+  b.classList.toggle("playing",playing);
+ }
+ q('[data-a=play]').addEventListener("click",function(){play(false)});
+ q('[data-a=stop]').addEventListener("click",stopAll);
+ q('[data-a=name]').addEventListener("input",function(e){FL_STATE.name=e.target.value});
+ q('[data-a=bpm]').addEventListener("input",function(e){
+  FL_STATE.bpm=+e.target.value;q('[data-a=bpmLab]').textContent=FL_STATE.bpm+" BPM";FL_STATE.preset="Custom";renderPresets();
+ });
+ q('[data-a=swing]').addEventListener("input",function(e){
+  FL_STATE.swing=+e.target.value;q('[data-a=swingLab]').textContent=FL_STATE.swing+"%";
+ });
+ q('[data-a=master]').addEventListener("input",function(e){
+  FL_STATE.master=+e.target.value/100;if(master)master.gain.value=FL_STATE.master;
+ });
+ q('[data-a=bars]').addEventListener("change",function(e){FL_STATE.bars=+e.target.value});
+ q('[data-a=vocalVol]').addEventListener("input",function(e){
+  FL_STATE.vocalVol=+e.target.value/100;q('[data-a=vocalLab]').textContent=e.target.value+"%";
+ });
+ q('[data-a=soundPluck]').addEventListener("click",function(){FL_STATE.melodySound="pluck";renderRoll()});
+ q('[data-a=soundPiano]').addEventListener("click",function(){FL_STATE.melodySound="piano";renderRoll()});
+ q('[data-a=clearMelody]').addEventListener("click",function(){
+  FL_STATE.melody=FL_STATE.melody.map(function(){return 0});renderRoll();
+ });
+
+ function decodeBlob(blob,name){
+  if(!ensureCtx())return Promise.reject(new Error("no audio"));
+  return blob.arrayBuffer().then(function(buf){
+   return new Promise(function(resolve,reject){
+    var p;
+    try{p=ac.decodeAudioData(buf,resolve,reject)}catch(e){reject(e);return}
+    if(p&&p.then)p.then(resolve,reject);
+   });
+  }).then(function(buffer){
+   if(FL_VOCAL.url)try{URL.revokeObjectURL(FL_VOCAL.url)}catch(e){}
+   FL_VOCAL.buffer=buffer;FL_VOCAL.blob=blob;FL_VOCAL.name=name;
+   FL_VOCAL.url=URL.createObjectURL(blob);renderVoice();
+  });
+ }
+ function syncRecBtns(){
+  var on=!!recorder;
+  [q('[data-a=record]'),q('[data-a=record2]')].forEach(function(b,i){
+   b.classList.toggle("recording",on);
+   b.textContent=on?"■ Stop recording":(i===0?"● Record voice":"● Record my voice");
+  });
+ }
+ function stopRecording(){
+  if(recorder&&recorder.state!=="inactive")recorder.stop();
+ }
+ function toggleRecord(){
+  if(recorder){stopRecording();return}
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||typeof MediaRecorder==="undefined"){
+   setStatus('[data-a=voiceStatus]',"Microphone recording is not available in this browser. You can upload a voice file instead, and still export your beat.",true);
+   return;
+  }
+  setStatus('[data-a=voiceStatus]',"Asking for microphone… tap Allow, then sing over the beat.");
+  navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}}).then(function(stream){
+   recStream=stream;recChunks=[];
+   try{recorder=new MediaRecorder(stream)}catch(e){recorder=new MediaRecorder(stream,{})}
+   recorder.ondataavailable=function(e){if(e.data&&e.data.size)recChunks.push(e.data)};
+   recorder.onstop=function(){
+    clearInterval(recTimer);
+    var type=recorder.mimeType||"audio/webm";
+    var blob=new Blob(recChunks,{type:type});
+    if(recStream)recStream.getTracks().forEach(function(t){t.stop()});
+    recStream=null;recorder=null;syncRecBtns();stopAll();
+    setStatus('[data-a=voiceStatus]',"Saving your voice…");
+    decodeBlob(blob,"My voice").then(function(){
+     toast("Voice recorded 🎤","Your singing is on the beat. Tap Export song WAV.");
+    }).catch(function(){
+     setStatus('[data-a=voiceStatus]',"Your voice was recorded but this browser could not read it back for export. Try recording again, or upload a voice file.",true);
+    });
+   };
+   recorder.start(250);recStart=Date.now();syncRecBtns();
+   play(true);
+   recTimer=setInterval(function(){
+    var s=Math.floor((Date.now()-recStart)/1000);
+    setStatus('[data-a=voiceStatus]',"● Recording your voice… "+Math.floor(s/60)+":"+String(s%60).padStart(2,"0")+" — sing now, tap Stop recording when done.");
+   },400);
+  }).catch(function(){
+   setStatus('[data-a=voiceStatus]',"Microphone blocked. Allow microphone access for this site, then tap Record again — or upload a voice file.",true);
+  });
+ }
+ q('[data-a=record]').addEventListener("click",toggleRecord);
+ q('[data-a=record2]').addEventListener("click",toggleRecord);
+ q('[data-a=voiceFile]').addEventListener("change",function(e){
+  var f=e.target.files&&e.target.files[0];e.target.value="";
+  if(!f)return;
+  setStatus('[data-a=voiceStatus]',"Loading your voice file…");
+  decodeBlob(f,f.name).then(function(){toast("Voice loaded 🎤",f.name+" will mix into your export.")})
+   .catch(function(){setStatus('[data-a=voiceStatus]',"That audio file could not be read. Try a WAV, MP3 or M4A voice file.",true)});
+ });
+ q('[data-a=deleteVoice]').addEventListener("click",function(){
+  FL_VOCAL.buffer=null;FL_VOCAL.blob=null;FL_VOCAL.name="";
+  if(FL_VOCAL.url)try{URL.revokeObjectURL(FL_VOCAL.url)}catch(e){}
+  FL_VOCAL.url="";renderVoice();
+  setStatus('[data-a=voiceStatus]',"Voice deleted. Record again or export the beat only.");
+ });
+
+ function wavBlob(buffer){
+  var ch=Math.min(2,buffer.numberOfChannels),rate=buffer.sampleRate,len=buffer.length;
+  var bytes=44+len*ch*2,out=new ArrayBuffer(bytes),v=new DataView(out);
+  function wstr(off,s){for(var i=0;i<s.length;i++)v.setUint8(off+i,s.charCodeAt(i))}
+  wstr(0,"RIFF");v.setUint32(4,bytes-8,true);wstr(8,"WAVE");wstr(12,"fmt ");
+  v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,ch,true);
+  v.setUint32(24,rate,true);v.setUint32(28,rate*ch*2,true);
+  v.setUint16(32,ch*2,true);v.setUint16(34,16,true);wstr(36,"data");
+  v.setUint32(40,len*ch*2,true);
+  var chans=[];for(var c=0;c<ch;c++)chans.push(buffer.getChannelData(c));
+  var off=44;
+  for(var i=0;i<len;i++)for(var c2=0;c2<ch;c2++){
+   var s=Math.max(-1,Math.min(1,chans[c2][i]));
+   v.setInt16(off,s<0?s*0x8000:s*0x7fff,true);off+=2;
+  }
+  return new Blob([out],{type:"audio/wav"});
+ }
+ var exporting=false;
+ function exportSong(){
+  if(exporting)return;
+  var OAC=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+  if(!OAC){setStatus('[data-a=exportStatus]',"Export is not available in this browser.",true);return}
+  exporting=true;
+  [q('[data-a=export]'),q('[data-a=export2]')].forEach(function(b){b.disabled=true;b.textContent="Making your song…"});
+  setStatus('[data-a=exportStatus]',"Making your song file… keep this open.");
+  var sd=stepDur(),barDur=sd*16,bars=FL_STATE.bars;
+  if(FL_VOCAL.buffer)bars=Math.max(bars,Math.ceil(FL_VOCAL.buffer.duration/barDur));
+  bars=Math.min(bars,96);
+  var dur=bars*barDur+0.6,rate=44100;
+  var ctx=new OAC(2,Math.ceil(dur*rate),rate);
+  var comp=ctx.createDynamicsCompressor(),mg=ctx.createGain();
+  mg.gain.value=FL_STATE.master;mg.connect(comp);comp.connect(ctx.destination);
+  for(var bar=0;bar<bars;bar++)for(var step=0;step<16;step++){
+   var t=bar*barDur+step*sd+((step%2===1)?sd*(FL_STATE.swing/100):0);
+   flScheduleStep(ctx,mg,step,bar,t,sd);
+  }
+  if(FL_VOCAL.buffer){
+   var src=ctx.createBufferSource();src.buffer=FL_VOCAL.buffer;
+   var vg=ctx.createGain();vg.gain.value=FL_STATE.vocalVol;
+   src.connect(vg);vg.connect(comp);src.start(0);
+  }
+  ctx.startRendering().then(function(rendered){
+   var blob=wavBlob(rendered);
+   var safe=(FL_STATE.name||"My Beat").replace(/[\\/:*?"<>|]+/g," ").trim()||"My Beat";
+   var fname=safe+".wav";
+   var url=downloadBlob(fname,blob);
+   addToFolder(FOLDERS.Music,node(fname,"file",{size:blob.size,url:url}));
+   refreshIfOpen("explorer");refreshIfOpen("media");
+   setStatus('[data-a=exportStatus]',"Done ✓ "+fname+" ("+fmtSize(blob.size)+", "+dur.toFixed(0)+" seconds) saved to Downloads and Music, and downloaded to your phone."+
+    (FL_VOCAL.buffer?" Your voice is mixed in.":""));
+   toast("Song exported 🎵",fname+" is in Downloads and Music.");
+  }).catch(function(){
+   setStatus('[data-a=exportStatus]',"Export failed in this browser. Try fewer beat loops, then export again.",true);
+  }).then(function(){
+   exporting=false;
+   [q('[data-a=export]'),q('[data-a=export2]')].forEach(function(b){b.disabled=false;b.textContent="⬇ Export song WAV"});
+  });
+ }
+ q('[data-a=export]').addEventListener("click",exportSong);
+ q('[data-a=export2]').addEventListener("click",exportSong);
+ q('[data-a=saveProject]').addEventListener("click",function(){
+  var data={app:"lenovo-fl-studio-beat",version:1,name:FL_STATE.name,bpm:FL_STATE.bpm,
+   swing:FL_STATE.swing,master:FL_STATE.master,bars:FL_STATE.bars,preset:FL_STATE.preset,
+   steps:FL_STATE.steps,melody:FL_STATE.melody,bassNotes:FL_STATE.bassNotes,
+   muted:FL_STATE.muted,melodySound:FL_STATE.melodySound,vocalVol:FL_STATE.vocalVol};
+  var safe=(FL_STATE.name||"My Beat").replace(/[\\/:*?"<>|]+/g," ").trim()||"My Beat";
+  downloadBlob(safe+" — beat.json",new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
+  setStatus('[data-a=exportStatus]',"Beat file saved to Downloads. Open it here any time to keep working on this beat. (Your recorded voice exports inside the WAV song.)");
+ });
+ q('[data-a=projectFile]').addEventListener("change",function(e){
+  var f=e.target.files&&e.target.files[0];e.target.value="";
+  if(!f)return;
+  f.text().then(function(txt){
+   var d=JSON.parse(txt);
+   if(!d||!d.steps||!d.melody)throw new Error("bad");
+   FL_STATE.name=String(d.name||"My Beat");FL_STATE.bpm=Math.min(180,Math.max(60,+d.bpm||120));
+   FL_STATE.swing=Math.min(30,Math.max(0,+d.swing||0));
+   FL_STATE.master=Math.min(1,Math.max(0,+d.master||0.85));
+   FL_STATE.bars=[1,2,4,8,16].indexOf(+d.bars)>=0?+d.bars:4;
+   FL_STATE.preset=String(d.preset||"Custom");
+   FL_CHANNELS.forEach(function(c){
+    var arr=Array.isArray(d.steps[c.id])?d.steps[c.id]:[];
+    FL_STATE.steps[c.id]=Array.prototype.map.call({length:16},function(_,i){return !!arr[i]});
+   });
+   FL_STATE.melody=Array.prototype.map.call({length:16},function(_,i){return +d.melody[i]||0});
+   if(Array.isArray(d.bassNotes))FL_STATE.bassNotes=d.bassNotes.slice(0,16);
+   FL_STATE.muted=d.muted&&typeof d.muted==="object"?d.muted:{};
+   FL_STATE.melodySound=d.melodySound==="piano"?"piano":"pluck";
+   FL_STATE.vocalVol=Math.min(1.3,Math.max(0,+d.vocalVol||0.95));
+   syncControls();renderAll();
+   setStatus('[data-a=exportStatus]',"Beat opened: "+FL_STATE.name+". Press Play beat.");
+  }).catch(function(){
+   setStatus('[data-a=exportStatus]',"That is not a beat file from this app. Choose a “— beat.json” file you saved here.",true);
+  });
+ });
+
+ win.cleanup=function(){
+  stopAll();clearInterval(recTimer);
+  if(recorder&&recorder.state!=="inactive")try{recorder.stop()}catch(e){}
+  if(recStream)recStream.getTracks().forEach(function(t){t.stop()});
+ };
+ win.onReopen=function(){syncControls();renderAll()};
+ syncControls();renderAll();syncPlayBtn();syncRecBtns();
+};
+
+/* Big FL Studio banner in the Play Store, under APKPure */
+var _playstoreFlOff=BUILDERS.playstore;
+BUILDERS.playstore=function(win,arg){
+ _playstoreFlOff(win,arg);
+ var wrap=win.body.querySelector(".psWrap"),bodyEl=win.body.querySelector('[data-a="body"]');
+ if(!wrap||!bodyEl||wrap.querySelector(".psFlBanner"))return;
+ var banner=document.createElement("div");
+ banner.className="psFlBanner";
+ var apk=wrap.querySelector(".psApkBanner");
+ if(apk&&apk.nextSibling)wrap.insertBefore(banner,apk.nextSibling);
+ else wrap.insertBefore(banner,bodyEl);
+ function paintBanner(){
+  banner.innerHTML=tile("flstudio")+
+   '<div class="grow"><h3>Beat Studio — make beats &amp; sing<\/h3>'+
+   '<p>Amapiano log drum, channel rack, piano-roll melody, record your voice over the beat and export a real WAV song — installed on your laptop, big and full screen.<\/p>'+
+   '<div class="psFlBtns">'+
+   (installed.flstudio
+    ? '<button type="button" class="btn flWhite" data-fl-banner-open>✓ Open Beat Studio big<\/button>'
+    : '<button type="button" class="btn flWhite" data-fl-banner-install>Install Beat Studio on laptop<\/button>')+
+   '<a class="btn flDark" data-real-site="1" target="_blank" rel="noopener noreferrer" href="'+FL_OFFICIAL+'">Official FL Studio trial ↗<\/a>'+
+   '<\/div><\/div>';
+  var openB=banner.querySelector("[data-fl-banner-open]");
+  if(openB)openB.addEventListener("click",function(){openApp("flstudio")});
+  var instB=banner.querySelector("[data-fl-banner-install]");
+  if(instB)instB.addEventListener("click",function(){
+   instB.disabled=true;instB.textContent="Downloading Beat Studio…";
+   installPlayApp("flstudio",function(pct){
+    instB.textContent="Downloading Beat Studio "+Math.round(pct)+"%";
+   },function(){paintBanner()});
+  });
+ }
+ paintBanner();
+ var reopenOff=win.onReopen;
+ win.onReopen=function(a){if(reopenOff)reopenOff(a);paintBanner()};
+};
+
+/* FL Studio comes installed on the laptop (seeded once, first desktop
+   icon — uninstalling it later is respected). */
+var _flBlocked=false;
+try{
+ if(!window.localStorage.getItem("lenovo-laptop-flstudio-v1")){
+  var _flIds=savedPlayApps();
+  if(_flIds.indexOf("flstudio")<0)_flIds.unshift("flstudio");
+  window.localStorage.setItem(PLAY_STORE_KEY,JSON.stringify(_flIds));
+  window.localStorage.setItem("lenovo-laptop-flstudio-v1","1");
+ }
+}catch(e){_flBlocked=true}
+if(_flBlocked||savedPlayApps().indexOf("flstudio")>=0){
+ installed.flstudio=1;
+ ensureDownloadEntry("flstudio");
+ var _flFront=["flstudio","apkpure","kick","streamlabs"].filter(function(id){return installed[id]});
+ desktopApps=_flFront.concat(desktopApps.filter(function(id){
+  return _flFront.indexOf(id)<0&&!(catalogItem(id)&&!installed[id]);
+ }));
+ if(pinnedApps.indexOf("flstudio")<0){
+  var _apkAt=pinnedApps.indexOf("apkpure");
+  pinnedApps.splice(_apkAt>=0?_apkAt+1:0,0,"flstudio");
+ }
+ renderDesktop();renderTaskbar();
+}
+</script>
+
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js")</script></body>
 </html>
