@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="description" content="Lenovo laptop, Windows 12 — data-free and works without internet: search inside your laptop for apps, files and the guide, Play Store downloads install onto the desktop, the real Kick website inside the laptop and real Streamlabs, YouTube plays inside the laptop browser, full screen with no top bar.">
+<meta name="description" content="Lenovo laptop, Windows 12 — every app opens full screen with big tap buttons, data-free and works without internet: Play Store downloads install onto the desktop, the real Kick website fills the screen and real Streamlabs, YouTube plays inside the laptop browser, no top bar.">
 <meta name="theme-color" content="#0a2a5e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -4442,6 +4442,358 @@ document.addEventListener("click",function(e){
  openInsideLaptop(a.href||href);
 },true);
 renderDesktop();
+</script>
+<style>
+/* ===== FULL SCREEN + BIG TAP =====
+   Every app opens filling the whole screen (taskbar slides away,
+   tap ⌂ Home in the app's top bar to go back). All buttons, icons
+   and inputs are finger-sized: nothing small to miss. Real apps
+   (Kick, Streamlabs, YouTube…) fill the screen edge to edge. */
+:root{--tap:56px}
+.panel{z-index:8200}#toasts{z-index:8000}#keyboard{z-index:8500}#ctxMenu{z-index:8600}
+#taskbar{min-height:80px;padding:8px 12px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transition:transform .22s ease,opacity .22s ease}
+body.app-open #taskbar{transform:translateY(calc(100% + 18px));opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){#taskbar{transition:none}}
+.tbBtn{width:62px;height:62px;border-radius:16px}
+.tbBtn svg{width:34px;height:34px}
+.tbBtn .tile{width:46px;height:46px;border-radius:13px}
+.tbBtn .tile svg{width:30px;height:30px}
+#tbSearch{height:56px;padding:0 18px;font-size:15px;border-radius:28px}
+.trayBtn{min-width:56px;height:62px;font-size:14px;border-radius:14px}
+.trayBtn svg{width:24px;height:24px}
+#clockBtn b{font-size:15px}#clockBtn span{font-size:13px}
+#fsBtn{font-size:24px;font-weight:700}
+#icons{top:12px;left:12px;bottom:108px;gap:8px;max-width:calc(100vw - 24px)}
+.dicon{position:relative;width:108px;min-height:108px;padding:12px 4px 10px;font-size:14.5px;font-weight:600;border-radius:18px;gap:8px}
+.dicon .tile{width:64px;height:64px;border-radius:17px}
+.dicon svg,.dicon .tile svg{width:41px;height:41px}
+.dicon .newBadge{font-size:11px;padding:3px 8px;border-radius:9px}
+/* The app itself: edge to edge, no wasted space */
+.win.max{left:0!important;top:0!important;width:100dvw!important;height:100dvh!important;border:0;border-radius:0;box-shadow:none}
+.win.max .resize{display:none}
+.titlebar{height:60px;flex-basis:60px;padding:0 8px 0 16px;gap:12px}
+.titlebar .tile{width:38px;height:38px;border-radius:10px}
+.titlebar .tile svg{width:25px;height:25px}
+.titlebar h2{font-size:17px}
+.winBtns{gap:4px}
+.winBtns button{width:66px;height:52px;border-radius:13px;font-size:19px;font-weight:700}
+.winBtns button.homeBtn{background:#0067c0;color:#fff;font-size:15px;width:auto;padding:0 20px}
+.winBtns button.homeBtn:hover{background:#005aa8}
+.winBtns button.fsBtn{background:#e8eef7}
+/* Big tap everywhere inside apps */
+.btn{min-height:var(--tap);padding:12px 22px;font-size:16px;border-radius:14px;gap:9px}
+.btn svg{width:20px;height:20px}
+.input{min-height:var(--tap);padding:12px 17px;font-size:16px;border-radius:14px}
+.toolbar{gap:10px;padding:12px 14px}
+.side{flex-basis:210px;padding:12px 10px}
+.side button{min-height:56px;padding:12px 14px;font-size:15.5px;border-radius:13px;gap:12px}
+.crumbs{font-size:15.5px}.crumbs button{min-height:48px;padding:9px 12px;font-size:15.5px}
+.fileGrid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px;padding:18px}
+.fileItem{min-height:134px;padding:16px 8px 12px;font-size:14.5px;border-radius:15px;gap:9px}
+.fileItem .fic{font-size:54px}
+.fileItem img{width:84px;height:62px}
+.fileItem small{font-size:12.5px}
+.statusBar{padding:11px 16px;font-size:14px}
+.pad{padding:20px}
+.card{padding:20px}
+.muted{font-size:14.5px}
+h3.sec{font-size:19px}
+.listRow{padding:16px 18px;margin:0 16px 11px;border-radius:15px}
+.listRow .fic{font-size:38px}
+.setRow,.toggleRow{padding:18px 20px;border-radius:15px}
+.setRow b,.toggleRow b{font-size:16px}
+.switch{width:62px;height:36px;border-radius:18px}
+.switch i{width:28px;height:28px;top:3px;left:3px}
+.switch.on i{left:29px}
+.empty{font-size:16px;padding:56px 24px}
+.empty .big{font-size:54px}
+/* Start menu / panels */
+#startMenu,#quickPanel,#calPanel,#widgetsPanel,#taskViewPanel{bottom:calc(102px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-height:calc(100dvh - 118px)}
+.pinned{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.pin{min-height:106px;font-size:14px;padding:15px 5px 12px;border-radius:15px;gap:9px}
+.pin .tile{width:56px;height:56px;border-radius:15px}
+.pin .tile svg{width:37px;height:37px}
+.allApps button{min-height:58px;font-size:15.5px;border-radius:13px;padding:9px 11px;gap:13px}
+.allApps .tile{width:42px;height:42px;border-radius:11px}
+.allApps .tile svg{width:27px;height:27px}
+.recRow button{min-height:54px;padding:12px 18px;font-size:15px;border-radius:14px}
+.powerRow button{min-height:54px;padding:11px 18px;font-size:15px;border-radius:13px}
+.qTile{min-height:80px;font-size:15px;border-radius:15px;padding:13px 15px}
+input[type=range]{min-height:48px}
+#calPanel td,#calPanel th{padding:11px 3px;font-size:15px}
+.tvCard{min-height:124px;font-size:15px;border-radius:15px}
+#ctxMenu{min-width:260px;padding:8px}
+#ctxMenu button{min-height:54px;font-size:15.5px;border-radius:11px;padding:11px 15px}
+#toasts{bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-width:min(420px,94vw)}
+body.app-open #toasts{bottom:22px}
+.toast{font-size:15.5px;padding:16px 19px;border-radius:16px}
+.toast .toastBtn{min-height:54px;padding:12px 28px;border-radius:27px;font-size:16px;margin-top:12px}
+#keyboard{bottom:calc(98px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:min(920px,98vw);padding:13px}
+body.app-open #keyboard{bottom:14px}
+.kbKey{min-height:60px;font-size:19px;border-radius:12px}
+.kbHead{font-size:14px}
+.kbHead button{min-height:48px;padding:9px 20px;font-size:15px;border-radius:12px}
+/* Browser + real sites (Kick / Streamlabs) fill the screen */
+.browserBar{gap:8px;padding:10px 12px}
+.browserBar .btn{min-width:56px;justify-content:center}
+.browserBar .input{border-radius:28px}
+.newTab h3{font-size:32px}
+.newTab .searchRow .input{padding:15px 22px;border-radius:30px}
+.newTab .searchRow .btn{border-radius:30px;padding:12px 30px}
+.shortcuts{gap:16px}
+.shortcut{width:118px;min-height:118px;font-size:14.5px;border-radius:18px;gap:11px}
+.shortcut .sc{width:56px;height:56px;font-size:24px}
+.noteBar{padding:11px 16px;font-size:14px}
+.realBar{gap:9px;padding:10px 12px}
+.realLogo{font-size:24px}.realLogo.sl{font-size:20px}
+.realAddr{min-height:56px;font-size:16px;padding:13px 19px;border-radius:28px;min-width:190px}
+.realBtn{min-height:56px;padding:13px 22px;font-size:15.5px;border-radius:28px;justify-content:center}
+.realBanner{padding:12px 16px;font-size:14.5px}
+.realBanner .realBtn{width:100%;min-height:62px!important;font-size:17px!important;margin-top:11px!important}
+.realLoad{font-size:17px}.realLoad b{font-size:21px}
+/* Play Store: big Install / Open */
+.psHead{padding:18px 20px 13px}
+.psTitle .psLogo{width:58px;height:58px;border-radius:16px}
+.psTitle .psLogo svg{width:39px;height:39px}
+.psTitle h3{font-size:28px}.psTitle p{font-size:14.5px}
+.psSearch .input{padding:14px 22px;border-radius:30px}
+.psSearch .btn{border-radius:30px}
+.psChips{gap:10px;margin-top:13px}
+.psChip{min-height:52px;padding:12px 24px;border-radius:26px;font-size:15.5px}
+.psHero{margin:18px 20px 6px;padding:30px}
+.psHero h3{font-size:30px}.psHero p{font-size:15.5px}
+.psHero .btn{min-height:58px;padding:13px 30px;border-radius:29px;font-size:16.5px}
+.psGrid{grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:15px;padding:17px 20px 8px}
+.psCard{padding:20px;border-radius:20px;gap:9px}
+.psCard .tile{width:74px;height:74px;border-radius:19px}
+.psCard .tile svg{width:48px;height:48px}
+.psCard h4{font-size:18.5px}
+.psCard .psMeta{font-size:13.5px}
+.psCard p{font-size:14.5px}
+.psFree{font-size:14.5px}
+.psInstall,.psOpen,.psUninstall{min-height:58px;padding:13px 34px;border-radius:29px;font-size:16.5px}
+.psDetailHead .tile{width:116px;height:116px;border-radius:29px}
+.psDetailHead .tile svg{width:76px;height:76px}
+.psFact{padding:15px 19px;border-radius:16px;min-width:132px}
+.psFact b{font-size:17px}.psFact span{font-size:13.5px}
+.storeGrid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:15px;padding:19px}
+.storeCard{padding:21px;border-radius:18px}
+.storeCard .tile{width:72px;height:72px;border-radius:18px}
+.storeCard .tile svg{width:46px;height:46px}
+.storeCard h4{font-size:18px}.storeCard p{font-size:14.5px}
+.price{font-size:15px}
+/* Other apps */
+.calcGrid button{min-height:70px;font-size:21px;border-radius:13px}
+.calcDisp{font-size:46px;padding:22px}
+.swatch{width:50px;height:50px}
+.camBtn{min-width:64px;height:62px;border-radius:31px;font-size:15px;padding:0 20px}
+.shutter{width:84px;height:84px}.shutter i{width:64px;height:64px}
+.camBar{gap:22px;padding:17px}
+.photoGrid{grid-template-columns:repeat(auto-fill,minmax(156px,1fr));gap:13px;padding:19px}
+.photoGrid button{min-height:134px;border-radius:15px}
+.photoGrid img{height:116px}
+.photoGrid span{font-size:13px}
+.todoRow{padding:15px 17px;border-radius:15px}
+.tickBtn{width:44px;height:44px;font-size:20px}
+.memCard{font-size:44px;border-radius:18px}
+.tttCell{font-size:56px;border-radius:19px}
+.phraseRow{padding:16px 18px;border-radius:15px}
+.phraseRow b{font-size:17px}
+.guideStep summary{min-height:64px;font-size:16px;padding:13px 17px}
+.stepNum{width:40px;height:40px;font-size:16px}
+.hotspot{min-height:50px;padding:11px 17px;border-radius:25px;font-size:14px}
+.insideChip{min-height:52px;padding:12px 19px;border-radius:26px;font-size:14px}
+.partCard{min-height:158px;padding:17px;border-radius:17px}
+.partCard b{font-size:17px}.partCard span{font-size:13.5px}
+.partsJump .btn{min-height:58px}
+#deskWidget{width:280px;padding:20px 22px}
+#deskWidget .dwTime{font-size:48px}
+#deskWidget .dwDate{font-size:15px}
+#deskWidget .dwChip{font-size:13px;padding:8px 13px;border-radius:15px}
+#lockScreen .signBtn{min-height:62px;padding:15px 44px;border-radius:31px;font-size:18px}
+#rotateOverlay button{min-height:60px;padding:14px 34px;border-radius:30px;font-size:17px}
+/* Short landscape phone: still big, but fit the height */
+@media (max-height:560px){
+ #taskbar{min-height:72px;padding-top:6px;padding-bottom:calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ .tbBtn{width:58px;height:58px}.tbBtn .tile{width:43px;height:43px}
+ .trayBtn{height:58px;min-width:52px}
+ #tbSearch{height:52px}
+ #icons{bottom:92px;top:8px;left:8px;gap:6px}
+ .dicon{width:92px;min-height:92px;font-size:13px;padding:9px 3px 8px;gap:6px}
+ .dicon .tile{width:54px;height:54px;border-radius:15px}
+ .dicon svg,.dicon .tile svg{width:35px;height:35px}
+ .titlebar{height:56px;flex-basis:56px}
+ .winBtns button{height:50px}
+ #startMenu,#quickPanel,#calPanel,#widgetsPanel,#taskViewPanel{bottom:calc(90px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-height:calc(100dvh - 104px)}
+ #keyboard{bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ body.app-open #keyboard{bottom:10px}
+ .kbKey{min-height:50px}
+ #toasts{bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ body.app-open #toasts{bottom:16px}
+}
+@media (max-width:760px){
+ .winBtns button{width:56px}
+ .winBtns button[data-w="min"],.winBtns button[data-w="max"]{display:none}
+ .titlebar h2{font-size:15.5px}
+ .side{flex-basis:150px}
+}
+@media (max-width:700px){
+ [data-tb="explorer"],[data-tb="camera"],[data-tb="settings"],#tbSearch{display:none}
+}
+@media (max-width:560px){
+ .dicon{width:84px;min-height:90px;font-size:12.5px}
+ .dicon .tile{width:52px;height:52px}
+ #icons{gap:5px;left:8px;max-width:calc(100vw - 16px)}
+ #taskbar{left:6px;right:6px;gap:2px;padding-left:6px;padding-right:6px}
+ #tbApps{gap:2px}
+ .tbBtn{width:48px;height:56px}
+ .tbBtn .tile{width:40px;height:40px}
+ #taskViewBtn,#kbBtn,#netBtn{display:none}
+ .trayBtn{min-width:46px;height:56px;padding:0 3px}
+ #clockBtn{padding:0 5px}
+ #clockBtn b{font-size:13px}
+ .winBtns button{width:52px}
+ .winBtns button.homeBtn{padding:0 14px;font-size:14px}
+ .realAddr{min-width:140px}
+}
+</style>
+<script>
+"use strict";
+/* ===== FULL SCREEN + BIG TAP behaviour =====
+   - Every app (desktop, taskbar, Start, Play Store install, browser
+     shortcut) opens maximised edge-to-edge; the taskbar slides away
+     so the real app gets the whole screen.
+   - ⌂ Home (big, top bar) minimises back to the desktop/taskbar.
+   - ⛶ toggles true browser full screen (hides the phone browser's
+     top bar). Opening an app on a phone also asks for it — that tap
+     is the permission browsers require; if refused, the app still
+     fills the page and ⛶ can be tapped any time.
+   - Kick + Streamlabs (real sites, already installed) sit first on
+     the desktop and pinned in the taskbar for one big tap. */
+function goFullScreen(){
+ try{
+  if(document.fullscreenElement||document.webkitFullscreenElement)return;
+  var el=document.documentElement,p=null;
+  if(el.requestFullscreen)p=el.requestFullscreen({navigationUI:"hide"});
+  else if(el.webkitRequestFullscreen)el.webkitRequestFullscreen();
+  if(p&&p.catch)p.catch(function(){
+   try{var q=el.requestFullscreen();if(q&&q.catch)q.catch(function(){})}catch(e){}
+  });
+ }catch(e){
+  try{var r=document.documentElement.requestFullscreen();if(r&&r.catch)r.catch(function(){})}catch(e2){}
+ }
+}
+function toggleFullScreen(){
+ if(document.fullscreenElement||document.webkitFullscreenElement){
+  try{(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}
+ }else goFullScreen();
+}
+function syncFullScreenChrome(){
+ var any=Object.keys(wins).some(function(id){
+  var w=wins[id];
+  return w.maximized&&!w.minimized&&w.el.style.display!=="none";
+ });
+ document.body.classList.toggle("app-open",any);
+}
+function maximiseFull(win){
+ if(!win)return;
+ if(!win.maximized){
+  win.prev={l:win.el.offsetLeft,t:win.el.offsetTop,w:win.el.offsetWidth,h:win.el.offsetHeight};
+  win.maximized=true;
+ }
+ win.el.classList.add("max");
+ win.el.style.left="0px";win.el.style.top="0px";
+ win.el.style.width=window.innerWidth+"px";win.el.style.height=window.innerHeight+"px";
+ var btns=$(".winBtns",win.el);
+ if(btns&&!btns.querySelector(".homeBtn")){
+  var home=document.createElement("button");
+  home.type="button";home.className="homeBtn";
+  home.setAttribute("aria-label","Home — back to desktop");
+  home.textContent="⌂ Home";
+  home.addEventListener("click",function(e){
+   e.stopPropagation();
+   win.minimized=true;win.el.style.display="none";
+   if(activeWin===win.id)activeWin=null;
+   renderTaskbar();syncFullScreenChrome();
+  });
+  var fs=document.createElement("button");
+  fs.type="button";fs.className="fsBtn";
+  fs.setAttribute("aria-label","Full screen on/off");
+  fs.title="Full screen";
+  fs.textContent="⛶";
+  fs.addEventListener("click",function(e){e.stopPropagation();toggleFullScreen()});
+  btns.insertBefore(fs,btns.firstChild);
+  btns.insertBefore(home,btns.firstChild);
+ }
+ syncFullScreenChrome();
+}
+var _openAppFull=openApp;
+openApp=function(id,arg){
+ var win=_openAppFull(id,arg);
+ if(win){
+  win.minimized=false;win.el.style.display="flex";
+  maximiseFull(win);
+  focusWin(id);
+  /* Phone-sized screen: hide the browser top bar too */
+  if(window.innerHeight<=640||window.innerWidth<=900)goFullScreen();
+ }
+ syncFullScreenChrome();
+ return win;
+};
+var _toggleMaxFull=toggleMax;
+toggleMax=function(id){
+ _toggleMaxFull(id);
+ if(wins[id]&&wins[id].maximized)maximiseFull(wins[id]);
+ syncFullScreenChrome();
+};
+var _closeWinFull=closeWin;
+closeWin=function(id){_closeWinFull(id);syncFullScreenChrome()};
+var _taskbarClickFull=taskbarClick;
+taskbarClick=function(id){
+ _taskbarClickFull(id);
+ if(wins[id]&&!wins[id].minimized)maximiseFull(wins[id]);
+ syncFullScreenChrome();
+};
+/* Minimise / close buttons inside windows also bring the taskbar back */
+document.addEventListener("click",function(){setTimeout(syncFullScreenChrome,0)},true);
+window.addEventListener("resize",function(){
+ Object.keys(wins).forEach(function(id){
+  if(wins[id].maximized)maximiseFull(wins[id]);
+ });
+});
+/* Big ⛶ full-screen button in the taskbar tray */
+(function(){
+ var tray=$("#tray");
+ if(tray&&!$("#fsBtn")){
+  var b=document.createElement("button");
+  b.type="button";b.className="trayBtn";b.id="fsBtn";
+  b.setAttribute("aria-label","Full screen on/off");
+  b.title="Full screen";
+  b.textContent="⛶";
+  b.addEventListener("click",function(e){e.stopPropagation();toggleFullScreen()});
+  tray.insertBefore(b,tray.firstChild);
+ }
+})();
+/* Real Kick + Streamlabs first: desktop icons + taskbar pins
+   (only while they are installed — uninstalling is respected) */
+(function(){
+ var front=["kick","streamlabs"].filter(function(id){return installed[id]});
+ if(front.length){
+  desktopApps=front.concat(desktopApps.filter(function(id){return front.indexOf(id)<0}));
+  pinnedApps=front.concat(pinnedApps.filter(function(id){return front.indexOf(id)<0}));
+  renderDesktop();renderTaskbar();
+ }
+})();
+/* After installing from the Play Store, open it straight away
+   full screen so the real app shows big — no hunting for the icon */
+var _installFullOff=installPlayApp;
+installPlayApp=function(id,onProgress,onDone){
+ return _installFullOff(id,onProgress,function(){
+  if(onDone)onDone();
+  setTimeout(function(){openApp(id)},650);
+ });
+};
+syncFullScreenChrome();
 </script>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js")</script></body>
 </html>
