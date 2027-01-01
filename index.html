@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="description" content="Lenovo laptop, Windows 12 — every app opens full screen with big tap buttons, data-free and works without internet: Play Store downloads install onto the desktop, the real Kick website fills the screen and real Streamlabs, YouTube plays inside the laptop browser, no top bar.">
+<meta name="description" content="Lenovo laptop, Windows 12 — every app opens full screen with big tap buttons: APKPure sits big at the top of the Play Store with real APK downloads for Kick, Streamlabs, YouTube, WhatsApp and TikTok, Play Store downloads install onto the desktop, the real Kick website fills the screen, YouTube plays inside the laptop browser, no top bar.">
 <meta name="theme-color" content="#0a2a5e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -4794,6 +4794,231 @@ installPlayApp=function(id,onProgress,onDone){
  });
 };
 syncFullScreenChrome();
+</script>
+<style>
+/* ===== APKPure — BIG inside the Play Store + big real APK downloads ===== */
+.psApkBanner{margin:16px 18px 2px;border-radius:22px;padding:24px;color:#fff;display:flex;gap:20px;flex-wrap:wrap;align-items:center;
+ background:linear-gradient(120deg,#063d22,#00a651 58%,#24cd77);box-shadow:0 18px 40px rgba(0,120,60,.35)}
+.psApkBanner .tile{width:92px;height:92px;border-radius:24px;display:grid;place-items:center;flex:0 0 auto;background:rgba(255,255,255,.16)!important;border:2px solid rgba(255,255,255,.55)}
+.psApkBanner .tile svg{width:60px;height:60px}
+.psApkBanner .grow{flex:1;min-width:min(300px,100%)}
+.psApkBanner h3{margin:0;font-size:32px;line-height:1.1}
+.psApkBanner p{margin:7px 0 0;font-size:15.5px;line-height:1.55;color:#e4fff0;max-width:620px}
+.psApkBtns{display:flex;gap:11px;flex-wrap:wrap;margin-top:16px}
+.psApkBtns .btn,.psApkBtns a.btn{min-height:64px;padding:15px 30px;border-radius:32px;font-size:17px;font-weight:800;text-decoration:none}
+.psApkBtns .apkWhite{background:#fff;color:#056b36;border-color:#fff}
+.psApkBtns .apkDark{background:#04331c;color:#fff;border-color:rgba(255,255,255,.5)}
+.apkWrap{background:#f4fbf6;min-height:100%}
+.apkHead{background:linear-gradient(120deg,#063d22,#00a651 58%,#24cd77);color:#fff;padding:28px 24px 24px}
+.apkHeadRow{display:flex;gap:20px;flex-wrap:wrap;align-items:center}
+.apkHead .tile{width:104px;height:104px;border-radius:27px;display:grid;place-items:center;flex:0 0 auto;background:rgba(255,255,255,.16)!important;border:2px solid rgba(255,255,255,.55)}
+.apkHead .tile svg{width:68px;height:68px}
+.apkHead h3{margin:0;font-size:40px;line-height:1.05}
+.apkHead p{margin:8px 0 0;font-size:16px;line-height:1.6;color:#e4fff0;max-width:700px}
+.apkHeadBtns{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.apkHeadBtns a.btn{min-height:68px;padding:16px 34px;border-radius:34px;font-size:18px;font-weight:800;text-decoration:none;background:#fff;color:#056b36;border-color:#fff}
+.apkHeadBtns a.btn.apkDark{background:#04331c;color:#fff;border-color:rgba(255,255,255,.5)}
+.apkSearch{padding:20px 20px 4px}
+.apkSearch .input{width:100%;border-radius:32px;padding:16px 24px;font-size:17px;box-shadow:0 4px 16px rgba(0,90,45,.12)}
+.apkGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:16px;padding:18px 20px 8px}
+.apkCard{background:#fff;border:2px solid #d9f0e2;border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:10px;box-shadow:0 10px 28px rgba(0,90,45,.08)}
+.apkCard .tile{width:88px;height:88px;border-radius:23px;display:grid;place-items:center}
+.apkCard .tile svg{width:57px;height:57px}
+.apkCard h4{margin:2px 0 0;font-size:24px;color:#10281a}
+.apkCard .apkPkg{color:#5b7565;font-size:13.5px;word-break:break-all}
+.apkCard p{margin:0;color:#3d5546;font-size:15px;line-height:1.55;flex:1}
+.apkBigBtn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:68px;padding:16px 20px;border-radius:34px;
+ font-size:17.5px;font-weight:800;text-decoration:none;text-align:center;border:2px solid transparent;cursor:pointer;font-family:inherit}
+.apkDl{background:#00a651;color:#fff}
+.apkDl:hover{background:#008a43}
+.apkLaptop{background:#0b57d0;color:#fff}
+.apkLaptop:hover{background:#0842a0}
+.apkLaptop.installed{background:#137333}
+.apkBigBtn:disabled{opacity:.55;cursor:default}
+.apkSteps{margin:14px 20px 24px;background:#fff;border:2px solid #d9f0e2;border-radius:22px;padding:22px}
+.apkSteps h4{margin:0 0 12px;font-size:20px;color:#10281a}
+.apkSteps ol{margin:0;padding-left:24px;color:#3d5546;font-size:15.5px;line-height:1.85}
+@media (max-width:1500px){[data-tb="word"],[data-tb="excel"],[data-tb="vantage"]{display:none}}
+@media (max-width:700px){[data-tb="apkpure"]{display:none}}
+@media (max-width:560px){.apkHead h3{font-size:32px}.psApkBanner h3{font-size:26px}
+ .apkHead .tile,.psApkBanner .tile{width:78px;height:78px}.apkHead .tile svg,.psApkBanner .tile svg{width:50px;height:50px}}
+</style>
+<script>
+"use strict";
+/* ===== APKPure — the REAL store, BIG inside the Play Store =====
+   Iviwe asked: go to APKPure, download the real apps, install them on
+   the laptop, APKPure real inside Play Store big.
+   How it really works (no fake apps):
+   - APKPure is the FIRST, biggest card in the Play Store, with a big
+     green banner on top, and it comes installed on the desktop.
+   - Inside APKPure, every real app has two HUGE buttons:
+       1. "Download real APK — APKPure" opens that app's real APKPure
+          download page (apkpure.com) in the browser, where the real
+          APK/XAPK file downloads. APK files install on an Android
+          phone — that is what APKs are for.
+       2. "Install on laptop" installs the laptop version onto this
+          desktop (icon + Start + Downloads, saved after reload) and
+          opens it full screen, big and tappable.
+   - APKPure itself blocks its site from showing inside other apps
+     (X-Frame-Options: SAMEORIGIN, checked 1 Jan 2027), like
+     Streamlabs, so its real site opens big in the browser instead of
+     a small blank frame. */
+ICON.apkpure=svg('<path d="M12 3v11.2M6.8 10.4 12 15.6l5.2-5.2" stroke-width="2.6"/><path d="M4.5 19.5h15" stroke-width="2.6"/>');
+APPS.apkpure={name:"APKPure",icon:"apkpure",color:"linear-gradient(150deg,#24cd77,#007a3d)",
+ desc:"The real APKPure store — download real APK apps (Kick, Streamlabs, YouTube, WhatsApp, TikTok) and install them on your laptop desktop, big and full screen."};
+WIN_SIZE.apkpure=[980,640];
+WEB_ONLY.apkpure=1;
+var APKPure_SELF="https://apkpure.com/apkpure/com.apkpure.aegon/download";
+var APKPure_APPS=[
+ {id:"kick",pkg:"com.kick.mobile",apk:"https://apkpure.net/kick-live-streaming/com.kick.mobile/download",
+  note:"KICK: Live Streaming — the real Kick Android app APK from APKPure. On the laptop, the real kick.com fills the screen."},
+ {id:"streamlabs",pkg:"com.streamlabs",apk:"https://apkpure.com/streamlabs-live-streaming/com.streamlabs/download/3.13.0",
+  note:"Streamlabs: Live Streaming — the real Streamlabs Android app APK from APKPure. On the laptop, the real streamlabs.com opens big."},
+ {id:"youtube",pkg:"com.google.android.youtube",apk:"https://apkpure.com/youtube-app/com.google.android.youtube/download",
+  note:"YouTube — the real YouTube Android app APK from APKPure. On the laptop, YouTube plays inside the laptop browser."},
+ {id:"whatsapp",pkg:"com.whatsapp",apk:"http://apkpure.com/whatsapp-messenger/com.whatsapp/download",
+  note:"WhatsApp Messenger — the real WhatsApp Android app APK from APKPure. On the laptop, WhatsApp Web opens inside."},
+ {id:"tiktok",pkg:"com.zhiliaoapp.musically",apk:"https://apkpure.net/tiktok-app/com.zhiliaoapp.musically/download",
+  note:"TikTok — the real TikTok Android app APK from APKPure. On the laptop, TikTok opens inside, full screen."}
+];
+PLAY_CATALOG.unshift({id:"apkpure",cat:"Popular",size:29,dev:"APKPure",url:APKPure_SELF,
+ feat:["The real APKPure store, big at the top of the Play Store",
+  "Download real APKs: Kick, Streamlabs, YouTube, WhatsApp, TikTok",
+  "Install on laptop puts the app on your desktop, full screen and big",
+  "APK files install on your Android phone; laptop versions stay inside your laptop"]});
+
+BUILDERS.apkpure=function(win){
+ var q="";
+ function cardHTML(x){
+  var a=APPS[x.id],has=!!installed[x.id];
+  return '<div class="apkCard">'+tile(x.id)+'<h4>'+esc(a.name)+'<\/h4>'+
+   '<span class="apkPkg">Real APK · '+esc(x.pkg)+'<\/span><p>'+esc(x.note)+'<\/p>'+
+   '<div class="psProg" data-apkprog="'+x.id+'"><i><\/i><\/div>'+
+   '<span class="psProgTxt" data-apkprogtxt="'+x.id+'"><\/span>'+
+   '<a class="apkBigBtn apkDl" data-real-site="1" target="_blank" rel="noopener noreferrer" href="'+esc(x.apk)+'">⬇ Download real '+esc(a.name)+' APK — APKPure ↗<\/a>'+
+   (has
+    ? '<button type="button" class="apkBigBtn apkLaptop installed" data-apkopen="'+x.id+'">✓ Installed — Open '+esc(a.name)+' big<\/button>'
+    : '<button type="button" class="apkBigBtn apkLaptop" data-apkinstall="'+x.id+'">Install '+esc(a.name)+' on laptop<\/button>')+
+   '<\/div>';
+ }
+ function render(){
+  var list=APKPure_APPS.filter(function(x){
+   return !q||(APPS[x.id].name+" "+x.pkg).toLowerCase().indexOf(q)>=0;
+  });
+  $('[data-a=apkgrid]',win.body).innerHTML=list.length?list.map(cardHTML).join("")
+   :'<div class="empty"><span class="big">⬇<\/span>No app matches your search. Try Kick, YouTube or WhatsApp.<\/div>';
+  $$("[data-apkopen]",win.body).forEach(function(b){
+   b.addEventListener("click",function(){openApp(b.getAttribute("data-apkopen"))});
+  });
+  $$("[data-apkinstall]",win.body).forEach(function(b){
+   b.addEventListener("click",function(){
+    var id=b.getAttribute("data-apkinstall"),item=catalogItem(id);
+    b.disabled=true;b.textContent="Downloading "+APPS[id].name+"…";
+    var bar=$('[data-apkprog="'+id+'"]',win.body),txt=$('[data-apkprogtxt="'+id+'"]',win.body);
+    if(bar)bar.style.display="block";if(txt)txt.style.display="block";
+    installPlayApp(id,function(pct){
+     if(bar)$("i",bar).style.width=pct+"%";
+     if(txt)txt.textContent=(pct<100?"Downloading ":"Installing ")+Math.round(pct)+"% · "+
+      ((item?item.size:1)*pct/100).toFixed(1)+" MB of "+(item?item.size:1)+" MB";
+    },function(){render()});
+   });
+  });
+ }
+ win.body.innerHTML='<div class="apkWrap"><div class="apkHead"><div class="apkHeadRow">'+tile("apkpure")+
+  '<div style="flex:1;min-width:min(300px,100%)"><h3>APKPure<\/h3>'+
+  '<p>The real APKPure store. Download the <b>real APK<\/b> of each app from APKPure, '+
+  'or tap <b>Install on laptop<\/b> and the app installs onto your desktop and opens <b>big, full screen<\/b>.<\/p><\/div><\/div>'+
+  '<div class="apkHeadBtns">'+
+  '<a class="btn" data-real-site="1" target="_blank" rel="noopener noreferrer" href="'+APKPure_SELF+'">⬇ Download APKPure app APK (28.5 MB) ↗<\/a>'+
+  '<a class="btn apkDark" data-real-site="1" target="_blank" rel="noopener noreferrer" href="'+APKPure_SELF+'">Open real APKPure.com ↗<\/a>'+
+  '<\/div><\/div>'+
+  '<div class="apkSearch"><input class="input" data-a="apkq" type="search" placeholder="Search APKPure apps — Kick, Streamlabs, YouTube…" aria-label="Search APKPure apps"><\/div>'+
+  '<div class="apkGrid" data-a="apkgrid"><\/div>'+
+  '<div class="apkSteps"><h4>How to install the real APK on your phone<\/h4><ol>'+
+  '<li>Tap <b>Download real APK — APKPure<\/b> on the app you want. The real APKPure page opens big in your browser.<\/li>'+
+  '<li>On APKPure, tap their green <b>Download APK<\/b> button and wait for the file to finish.<\/li>'+
+  '<li>Open the downloaded file. If Android asks, allow installs from your browser, then tap <b>Install<\/b>.<\/li>'+
+  '<li>For this laptop, tap <b>Install on laptop<\/b> instead — the app lands on your desktop and opens full screen, no small buttons.<\/li>'+
+  '<\/ol><p class="muted" style="margin:12px 0 0;line-height:1.6">APKPure blocks its website from showing inside other apps, so the real APKPure page opens in your browser — that is APKPure itself, not a copy. '+
+  'APK files are Android phone apps; the laptop versions run inside this laptop.<\/p><\/div><\/div>';
+ $('[data-a=apkq]',win.body).addEventListener("input",function(e){
+  q=e.target.value.trim().toLowerCase();render();
+ });
+ win.refresh=render;
+ win.onReopen=function(){render()};
+ render();
+};
+
+/* Big APKPure banner on top of the Play Store */
+var _playstoreApkOff=BUILDERS.playstore;
+BUILDERS.playstore=function(win,arg){
+ _playstoreApkOff(win,arg);
+ var wrap=win.body.querySelector(".psWrap"),bodyEl=win.body.querySelector('[data-a="body"]');
+ if(!wrap||!bodyEl||wrap.querySelector(".psApkBanner"))return;
+ var banner=document.createElement("div");
+ banner.className="psApkBanner";
+ wrap.insertBefore(banner,bodyEl);
+ function paintBanner(){
+  banner.innerHTML=tile("apkpure")+
+   '<div class="grow"><h3>APKPure — real APK downloads<\/h3>'+
+   '<p>Download the real Kick, Streamlabs, YouTube, WhatsApp and TikTok APKs from APKPure, '+
+   'and install the apps on your laptop desktop — big, full screen, easy to tap.<\/p>'+
+   '<div class="psApkBtns">'+
+   (installed.apkpure
+    ? '<button type="button" class="btn apkWhite" data-apk-banner-open>✓ Open APKPure big<\/button>'
+    : '<button type="button" class="btn apkWhite" data-apk-banner-install>Install APKPure on laptop<\/button>')+
+   '<a class="btn apkDark" data-real-site="1" target="_blank" rel="noopener noreferrer" href="'+APKPure_SELF+'">⬇ APKPure APK ↗<\/a>'+
+   '<\/div><\/div>';
+  var openB=banner.querySelector("[data-apk-banner-open]");
+  if(openB)openB.addEventListener("click",function(){openApp("apkpure")});
+  var instB=banner.querySelector("[data-apk-banner-install]");
+  if(instB)instB.addEventListener("click",function(){
+   instB.disabled=true;instB.textContent="Downloading APKPure…";
+   installPlayApp("apkpure",function(pct){
+    instB.textContent="Downloading APKPure "+Math.round(pct)+"%";
+   },function(){paintBanner()});
+  });
+ }
+ paintBanner();
+ var reopenOff=win.onReopen;
+ win.onReopen=function(a){if(reopenOff)reopenOff(a);paintBanner()};
+};
+
+/* APKPure comes installed on the laptop (seeded once, like Kick +
+   Streamlabs — uninstalling it later is respected). */
+var _apkBlocked=false;
+try{
+ if(!window.localStorage.getItem("lenovo-laptop-apkpure-v1")){
+  var _apkIds=savedPlayApps();
+  if(_apkIds.indexOf("apkpure")<0)_apkIds.unshift("apkpure");
+  window.localStorage.setItem(PLAY_STORE_KEY,JSON.stringify(_apkIds));
+  window.localStorage.setItem("lenovo-laptop-apkpure-v1","1");
+ }
+}catch(e){_apkBlocked=true}
+if(_apkBlocked||savedPlayApps().indexOf("apkpure")>=0){
+ installed.apkpure=1;
+ ensureDownloadEntry("apkpure");
+ var _front=["apkpure","kick","streamlabs"].filter(function(id){return installed[id]});
+ desktopApps=_front.concat(desktopApps.filter(function(id){
+  return _front.indexOf(id)<0&&!(catalogItem(id)&&!installed[id]);
+ }));
+ if(pinnedApps.indexOf("apkpure")<0){
+  var _psAt=pinnedApps.indexOf("playstore");
+  pinnedApps.splice(_psAt>=0?_psAt+1:pinnedApps.length,0,"apkpure");
+ }
+ renderDesktop();renderTaskbar();
+}
+
+/* APKPure links anywhere open the big APKPure app inside the laptop */
+var _openInsideApkOff=openInsideLaptop;
+openInsideLaptop=function(url){
+ if(/(^|\.)apkpure\.(com|net)/i.test(String(url||""))){
+  openApp("apkpure");
+  toast("APKPure inside your laptop ⬇","Real APK downloads, big buttons — Kick, Streamlabs, YouTube, WhatsApp, TikTok.");
+  return null;
+ }
+ return _openInsideApkOff(url);
+};
 </script>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js")</script></body>
 </html>
