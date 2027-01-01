@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="description" content="Lenovo laptop, Windows 12 — data-free and works without internet: search inside your laptop for apps, files and the guide, Play Store downloads install onto the desktop, YouTube plays inside the laptop browser, full screen with no top bar.">
+<meta name="description" content="Lenovo laptop, Windows 12 — data-free and works without internet: search inside your laptop for apps, files and the guide, Play Store downloads install onto the desktop, Kick and Streamlabs installed for streaming, YouTube plays inside the laptop browser, full screen with no top bar.">
 <meta name="theme-color" content="#0a2a5e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2316,7 +2316,7 @@ BUILDERS.copilot=function(win){
  var log=$('[data-a=log]',win.body),inp=$('[data-a=in]',win.body);
  function say(text,me){var d=document.createElement("div");d.className="chatMsg "+(me?"me":"bot");d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight}
  say("Hi Iviwe, I'm Copilot inside your Lenovo. I can open apps, tell you what's inside your laptop, and search the web in Edge. Try: “open Word”, “weather”, or “search jobs in Cape Town”.");
- var aliases={edge:"browser",browser:"browser",internet:"browser",files:"explorer",explorer:"explorer",store:"store","play store":"playstore",playstore:"playstore",youtube:"youtube",whatsapp:"whatsapp",tiktok:"tiktok",camera:"camera",photos:"photos",word:"word",excel:"excel",powerpoint:"powerpoint",slides:"powerpoint",outlook:"mail",email:"mail",mail:"mail",calendar:"calendarapp",teams:"teams",vantage:"vantage",lenovo:"vantage",security:"security",antivirus:"security","task manager":"taskmgr",settings:"settings",downloads:"downloads",notepad:"notepad",calculator:"calc",paint:"paint",clock:"clock",music:"media","media player":"media",recorder:"recorder",maps:"maps",map:"maps",weather:"weather",games:"games",xbox:"games",help:"help",onedrive:"onedrive","phone link":"phonelink",terminal:"terminal","recycle bin":"recycle","this pc":"thispc"};
+ var aliases={edge:"browser",browser:"browser",internet:"browser",files:"explorer",explorer:"explorer",store:"store","play store":"playstore",playstore:"playstore",youtube:"youtube",whatsapp:"whatsapp",tiktok:"tiktok",kick:"kick",streamlabs:"streamlabs",streamlab:"streamlabs","stream labs":"streamlabs",camera:"camera",photos:"photos",word:"word",excel:"excel",powerpoint:"powerpoint",slides:"powerpoint",outlook:"mail",email:"mail",mail:"mail",calendar:"calendarapp",teams:"teams",vantage:"vantage",lenovo:"vantage",security:"security",antivirus:"security","task manager":"taskmgr",settings:"settings",downloads:"downloads",notepad:"notepad",calculator:"calc",paint:"paint",clock:"clock",music:"media","media player":"media",recorder:"recorder",maps:"maps",map:"maps",weather:"weather",games:"games",xbox:"games",help:"help",onedrive:"onedrive","phone link":"phonelink",terminal:"terminal","recycle bin":"recycle","this pc":"thispc"};
  function answer(qRaw){
   var q=qRaw.trim(),low=q.toLowerCase();
   var openMatch=low.match(/^(open|start|launch|show)\s+(.+)$/);
@@ -2786,6 +2786,8 @@ ICON.spotify=svg('<circle cx="12" cy="12" r="9"/><path d="M7.6 10.1c3-.9 6.2-.7 
 ICON.gmail=svg('<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m4 7 8 6 8-6"/>');
 ICON.drive=svg('<path d="M8.5 4h7L21 14.5 17.8 20H6.2L3 14.5z"/><path d="M8.5 4 12 10.2 15.5 4M3 14.5h18M12 10.2 8.6 20M12 10.2l3.4 9.8"/>');
 ICON.news=svg('<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H19v14.5A1.5 1.5 0 0 1 17.5 20h-12A1.5 1.5 0 0 1 4 18.5z"/><path d="M19 8h1.5v9.5A1.5 1.5 0 0 1 19 19M7.5 8h8M7.5 11.5h8M7.5 15h5"/>');
+ICON.kick='<span style="color:#53fc18;font-weight:900;font-size:27px;font-family:Arial,sans-serif;line-height:1">K<\/span>';
+ICON.streamlabs=svg('<circle cx="12" cy="12" r="2.6" fill="#31c3a2" stroke="none"/><path d="M8.2 8.2a5.4 5.4 0 0 0 0 7.6M15.8 8.2a5.4 5.4 0 0 1 0 7.6M5.6 5.6a9.2 9.2 0 0 0 0 12.8M18.4 5.6a9.2 9.2 0 0 1 0 12.8" stroke="#31c3a2"/>');
 ICON.todo=svg('<path d="m4.5 12.5 4.5 4.5L19.5 6.5"/><path d="M4.5 19.5h15"/>');
 ICON.converter=svg('<path d="M4 8h13M13.5 4.5 17 8l-3.5 3.5M20 16H7M10.5 12.5 7 16l3.5 3.5"/>');
 ICON.key=svg('<circle cx="8" cy="15.5" r="4.8"/><path d="m11.5 12 8-8M16.5 7.5l3 3M13.8 10.2l2.4 2.4"/>');
@@ -2808,6 +2810,8 @@ Object.assign(APPS,{
  gmail:{name:"Gmail",icon:"gmail",color:"linear-gradient(150deg,#ff6b5e,#c5221f)",desc:"Your Gmail inbox inside your laptop. Sign in with your Google account."},
  gdrive:{name:"Google Drive",icon:"drive",color:"linear-gradient(150deg,#34a853,#f9ab00 60%,#4285f4)",desc:"Your Google Drive files — documents, photos and downloads."},
  news:{name:"News24",icon:"news",color:"linear-gradient(150deg,#e2231a,#8f0f08)",desc:"South African news, sport and weather headlines inside your laptop."},
+ kick:{name:"Kick",icon:"kick",color:"linear-gradient(150deg,#1c2f12,#050a03)",desc:"Watch live streams inside your laptop — your channels Yekani_LivePlays, ChipmunksLive and CristianoRonaldo_Live, plus any Kick channel. Needs internet."},
+ streamlabs:{name:"Streamlabs",icon:"streamlabs",color:"linear-gradient(150deg,#0e2a33,#050f14)",desc:"Your streaming studio inside the laptop: scenes, camera and mic preview, stream title and go-live checklist for Kick. Studio works data-free; going live needs internet."},
  todo:{name:"To-Do List",icon:"todo",color:"linear-gradient(150deg,#0b57d0,#063a8a)",desc:"Plan your day: add tasks, tick them done, clear finished tasks."},
  converter:{name:"Unit Converter",icon:"converter",color:"linear-gradient(150deg,#00b294,#00594a)",desc:"Convert length, weight, temperature and data — metres, kilograms, Celsius, GB and more."},
  password:{name:"Password Maker",icon:"key",color:"linear-gradient(150deg,#8764b8,#3d1e73)",desc:"Make strong passwords on your laptop and copy them. Nothing leaves your device."},
@@ -2820,7 +2824,7 @@ Object.assign(APPS,{
  translator:{name:"Translator",icon:"translate",color:"linear-gradient(150deg,#00b7c3,#006a80)",desc:"English to isiXhosa everyday phrases, plus Google Translate for full sentences."}
 });
 Object.assign(WIN_SIZE,{playstore:[960,620],youtube:[900,600],whatsapp:[900,600],tiktok:[900,600],facebook:[900,600],
- instagram:[900,600],spotify:[900,600],gmail:[900,600],gdrive:[900,600],news:[900,600],todo:[620,580],
+ instagram:[900,600],spotify:[900,600],gmail:[900,600],gdrive:[900,600],news:[900,600],kick:[940,620],streamlabs:[940,640],todo:[620,580],
  converter:[640,560],password:[620,580],piano:[900,520],memory:[640,620],tictac:[560,620],
  photoeditor:[900,620],pdf:[860,620],code:[960,620],translator:[760,600]});
 
@@ -2835,6 +2839,8 @@ var PLAY_CATALOG=[
  {id:"gmail",cat:"Popular",size:4,dev:"Google",url:"https://mail.google.com",feat:["Your Gmail inbox","Sign in with your Google account"]},
  {id:"gdrive",cat:"Popular",size:5,dev:"Google",url:"https://drive.google.com",feat:["Your Drive documents and photos","Download files to your laptop"]},
  {id:"news",cat:"Popular",size:3,dev:"News24",url:"https://www.news24.com",feat:["South African headlines","Sport and weather news"]},
+ {id:"kick",cat:"Popular",size:7,dev:"Kick",url:"https://kick.com",feat:["Watch live streams inside your laptop","Your channels: Yekani_LivePlays, ChipmunksLive, CristianoRonaldo_Live","Type any channel name or paste a kick.com link","Needs internet — never sends you to a phone app"]},
+ {id:"streamlabs",cat:"Popular",size:14,dev:"Streamlabs",url:"https://streamlabs.com",feat:["Streaming studio: scenes, camera and mic preview","Stream title, category and go-live checklist for Kick","Studio works data-free without internet","Going live needs internet + Streamlabs Desktop / Upstream"]},
  {id:"todo",cat:"Tools",size:2,dev:"Laptop Apps",feat:["Add and tick off tasks","Works without internet","Plan jobs, study and your day"]},
  {id:"converter",cat:"Tools",size:2,dev:"Laptop Apps",feat:["Length, weight, temperature, data","Works without internet"]},
  {id:"password",cat:"Tools",size:2,dev:"Laptop Apps",feat:["Strong passwords made on your laptop","Copy with one tap","Works without internet"]},
@@ -2970,7 +2976,7 @@ BUILDERS.playstore=function(win){
   var html="";
   if(cat==="All"&&!q){
    html+='<div class="psHero"><h3>Windows 12 + Play Store<\/h3>'+
-    '<p>More than Windows 11: download YouTube, WhatsApp, TikTok, games and tools straight onto your laptop desktop. Tap Install, then Open.<\/p>'+
+    '<p>More than Windows 11: Kick and Streamlabs are already installed for streaming, and you can download YouTube, WhatsApp, TikTok, games and tools straight onto your laptop desktop. Tap Install, then Open.<\/p>'+
     '<button type="button" class="btn" data-a="popular">Browse popular apps<\/button><\/div>';
    ["Popular","Tools","Creative","Games"].forEach(function(g){
     var gl=list.filter(function(c){return c.cat===g});
@@ -3612,7 +3618,7 @@ if(FOLDERS.Documents.children[0]&&FOLDERS.Documents.children[0].content.indexOf(
    No top bar: full screen on first tap + fullscreen display in the
    manifest, so the phone bar does not show over the laptop. */
 var dataFree=true;
-var WEB_ONLY={youtube:1,whatsapp:1,tiktok:1,facebook:1,instagram:1,spotify:1,gmail:1,gdrive:1,news:1,teams:1,weather:1,maps:1};
+var WEB_ONLY={youtube:1,whatsapp:1,tiktok:1,facebook:1,instagram:1,spotify:1,gmail:1,gdrive:1,news:1,kick:1,teams:1,weather:1,maps:1};
 function netAllowed(){return !dataFree&&navigator.onLine}
 function netStatusText(){
  if(!navigator.onLine)return "Offline — no internet. Your laptop still works data-free.";
@@ -3882,6 +3888,7 @@ if(FOLDERS.Documents.children[0]&&FOLDERS.Documents.children[0].content.indexOf(
   "Data-free mode is ON, so no data is used. Search (taskbar) looks inside your laptop — apps, files, the how-to guide and laptop parts — and works offline.\n"+
   "Play Store downloads install onto your desktop and Start menu. Tools and games work inside with no internet.\n"+
   "YouTube plays inside the laptop browser, not your phone app — it needs internet, so turn data-free off in quick settings first.\n"+
+  "Kick and Streamlabs are installed on your desktop: watch your Kick channels inside the laptop, and use Streamlabs studio (scenes, camera, mic, stream title) data-free.\n"+
   "Full screen with no top bar: tap once and the laptop fills the screen, landscape like a real laptop.";
  FOLDERS.Documents.children[0].size=new Blob([FOLDERS.Documents.children[0].content]).size;
 }
@@ -3973,7 +3980,8 @@ BUILDERS.browser=function(win,arg){
   'sandbox="allow-scripts allow-same-origin allow-forms allow-downloads"><\/iframe><\/div><\/div>';
  var frame=$('[data-a=frame]',win.body),view=$('[data-a=view]',win.body),addr=$('[data-a=addr]',win.body);
  var current="";
- var shortcuts=[["YouTube","youtube","#ff0033","▶"],["WhatsApp","https://web.whatsapp.com","#25d366","✆"],
+ var shortcuts=[["YouTube","youtube","#ff0033","▶"],["Kick","kick","#14532d","K"],
+  ["Streamlabs","streamlabs","#0e4a5a","S"],["WhatsApp","https://web.whatsapp.com","#25d366","✆"],
   ["TikTok","https://www.tiktok.com","#111","♪"],["Facebook","https://www.facebook.com","#1877f2","f"],
   ["Wikipedia","https://en.wikipedia.org","#333","W"],["News24","https://www.news24.com","#c00","N"]];
  function showView(html){frame.hidden=true;frame.src="about:blank";view.hidden=false;view.innerHTML=html}
@@ -4008,6 +4016,8 @@ BUILDERS.browser=function(win,arg){
    b.addEventListener("click",function(){
     var s=shortcuts[+b.getAttribute("data-sc")];
     if(s[1]==="youtube"){openApp("youtube");return}
+    if(s[1]==="kick"){openApp("kick");return}
+    if(s[1]==="streamlabs"){openApp("streamlabs");return}
     navigate(s[1]);
    });
   });
@@ -4028,6 +4038,8 @@ BUILDERS.browser=function(win,arg){
  function navigate(v){
   v=String(v||"").trim();if(!v)return;
   if(isYouTubeUrl(v)){openApp("youtube",youtubeIdFrom(v)||"amapiano mix");return}
+  if(isKickUrl(v)){openApp("kick",kickChannelFrom(v)||"yekani-liveplays");return}
+  if(isStreamlabsUrl(v)){openApp("streamlabs");return}
   var isUrl=/^https?:\/\//i.test(v)||/^[^\s]+\.[a-z]{2,}(\/\S*)?$/i.test(v);
   if(!isUrl){ /* a search: inside the laptop, data-free */
    addr.value=v;
@@ -4058,6 +4070,290 @@ BUILDERS.browser=function(win,arg){
  if(arg)navigate(arg);
 };
 
+</script>
+<style>
+/* ===== Kick + Streamlabs (installed for Iviwe) ===== */
+.kickWrap{display:flex;flex-direction:column;height:100%;background:#0b0e0f;color:#fff}
+.kickBar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 14px;background:#14181a;border-bottom:1px solid #262c2e}
+.kickLogo{font-weight:900;font-size:24px;letter-spacing:.5px;color:#53fc18;white-space:nowrap}
+.kickBar .input{flex:1;min-width:170px;border-radius:22px;background:#0b0e0f;border-color:#333c3e;color:#fff;padding:10px 17px}
+.kickBar .input::placeholder{color:#9aa7a0}
+.kickBtn{min-height:44px;padding:10px 22px;border-radius:22px;border:0;background:#53fc18;color:#0b1405;font-weight:800;font-size:14px}
+.kickBtn:hover{background:#7dff4d}
+.kickGhost{min-height:44px;padding:10px 18px;border-radius:22px;border:1px solid #3a4447;background:#1c2224;color:#e8f2e4;font-weight:600;font-size:13.5px}
+.kickGhost:hover{border-color:#53fc18}
+.kickChips{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 14px;background:#14181a}
+.kickChips>span{font-size:12.5px;color:#9aa7a0;font-weight:700}
+.kickChip{min-height:40px;padding:8px 15px;border-radius:20px;border:1px solid #333c3e;background:#1c2224;color:#fff;font-size:13px;font-weight:600}
+.kickChip:hover,.kickChip.on{border-color:#53fc18;color:#53fc18}
+.kickPlayer{flex:1;min-height:0;background:#000}
+.kickPlayer iframe{width:100%;height:100%;border:0;display:block}
+.kickNote{padding:9px 14px;background:#14181a;color:#c4d2c8;font-size:12.5px;line-height:1.55}
+.kickNote b{color:#53fc18}
+.slWrap{background:#0a141b;color:#eaf4f6;min-height:100%}
+.slHead{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:16px 18px 12px}
+.slHead .tile{width:52px;height:52px;border-radius:14px;display:grid;place-items:center}
+.slHead .tile svg{width:33px;height:33px}
+.slHead h3{margin:0;font-size:24px}
+.slHead p{margin:2px 0 0;color:#9fc0c9;font-size:13px;line-height:1.5}
+.slStatus{margin-left:auto;font-size:12px;font-weight:800;padding:7px 13px;border-radius:15px;background:rgba(19,115,51,.35);border:1px solid rgba(126,231,135,.6);color:#b7f4c0}
+.slStatus.net{background:rgba(255,185,0,.18);border-color:rgba(255,209,102,.6);color:#ffe1a1}
+.slBody{padding:4px 18px 20px;display:flex;flex-direction:column;gap:16px}
+.slStage{position:relative;border-radius:16px;overflow:hidden;background:radial-gradient(520px 300px at 80% 90%,rgba(49,195,162,.5),transparent 60%),linear-gradient(150deg,#12303d,#050f14);border:1px solid #1f3d4a;aspect-ratio:16/9;max-height:52vh;display:grid;place-items:center;text-align:center}
+.slStage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slSceneTxt{position:relative;z-index:2;padding:20px;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+.slSceneTxt b{display:block;font-size:clamp(24px,5vw,42px);letter-spacing:.3px}
+.slSceneTxt span{color:#cfe8ec;font-size:14px}
+.slLive{position:absolute;top:12px;left:12px;z-index:3;font-size:11.5px;font-weight:900;letter-spacing:.8px;padding:5px 11px;border-radius:8px;background:#3a4447;color:#dbe7ea}
+.slLive.on{background:#e81123;color:#fff}
+.slLower{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:26px 16px 12px;text-align:left;background:linear-gradient(transparent,rgba(0,0,0,.78));font-size:14.5px;font-weight:700}
+.slLower small{display:block;color:#9fe8d8;font-weight:600;font-size:12.5px;margin-top:2px}
+.slSec h4{margin:0 0 9px;font-size:14px;color:#cfe8ec}
+.slRow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.slChip{min-height:42px;padding:9px 16px;border-radius:21px;border:1px solid #2a4a58;background:#10222c;color:#eaf4f6;font-size:13.5px;font-weight:600}
+.slChip:hover{border-color:#31c3a2}
+.slChip.on{background:#31c3a2;border-color:#31c3a2;color:#04231b}
+.slGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.slCard{background:#0f2029;border:1px solid #1f3d4a;border-radius:15px;padding:15px}
+.slCard h4{margin:0 0 10px;font-size:14px;color:#cfe8ec}
+.slCard label{display:block;font-size:12.5px;color:#9fc0c9;margin:0 0 5px;font-weight:600}
+.slCard .input,.slCard select.input{width:100%;background:#0a141b;border-color:#2a4a58;color:#fff;margin-bottom:12px}
+.slCheck{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:13.5px;line-height:1.45}
+.slCheck li{display:flex;gap:10px;align-items:flex-start;color:#9fc0c9}
+.slCheck li i{flex:0 0 auto;width:23px;height:23px;border-radius:50%;border:2px solid #2a4a58;display:grid;place-items:center;font-style:normal;font-size:12px;color:transparent}
+.slCheck li.done{color:#eaf4f6}
+.slCheck li.done i{background:#137333;border-color:#137333;color:#fff}
+.slMeter{height:12px;border-radius:7px;background:#0a141b;border:1px solid #2a4a58;overflow:hidden;margin:4px 0 12px}
+.slMeter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#31c3a2,#53fc18,#ffb900);transition:width .08s}
+.slGo{min-height:50px;padding:12px 26px;border-radius:25px;border:0;background:#53fc18;color:#0b1405;font-weight:900;font-size:15px}
+.slGo:hover{background:#7dff4d}
+.slBtn{min-height:50px;padding:12px 22px;border-radius:25px;border:1px solid #2a4a58;background:#10222c;color:#eaf4f6;font-weight:700;font-size:14px}
+.slBtn:hover{border-color:#31c3a2}
+.slNote{color:#9fc0c9;font-size:12.5px;line-height:1.65;margin:0}
+.slNote b{color:#eaf4f6}
+</style>
+<script>
+"use strict";
+/* ===== Kick + Streamlabs — installed on the desktop for Iviwe =====
+   Kick plays live channels inside the laptop with Kick's official
+   player (player.kick.com/<channel>), like YouTube inside Edge.
+   Streamlabs is the studio: scenes, camera/mic preview, stream title
+   and go-live checklist work data-free inside the laptop. Actually
+   broadcasting still needs internet + Streamlabs/Upstream with the
+   stream key there — the key is never typed into this laptop. */
+var MY_KICK_CHANNELS=[
+ ["yekani-liveplays","Yekani_LivePlays · Minecraft"],
+ ["chipmunkslive","ChipmunksLive"],
+ ["cristianoronaldo-live","CristianoRonaldo_Live"]
+];
+function kickChannelFrom(v){
+ var s=String(v||"").trim().toLowerCase();
+ var m=s.match(/(?:player\.)?kick\.com\/(@?[a-z0-9_-]+)/);
+ if(m)s=m[1];
+ s=s.replace(/^@/,"").replace(/[^a-z0-9_-].*$/,"");
+ return /^[a-z0-9][a-z0-9_-]{1,40}$/.test(s)?s:"";
+}
+function isKickUrl(v){return /(^|\.)kick\.com/i.test(String(v||""))}
+function isStreamlabsUrl(v){return /(^|\.)streamlabs\.com/i.test(String(v||""))}
+
+BUILDERS.kick=function(win,arg){
+ var start=kickChannelFrom(arg)||"yekani-liveplays";
+ if(!netAllowed()){offlinePlaceholder(win,"kick",function(){BUILDERS.kick(win,start)});return}
+ win.body.innerHTML='<div class="kickWrap"><div class="kickBar"><span class="kickLogo">KICK<\/span>'+
+  '<input class="input" data-k-q type="search" placeholder="Type a Kick channel or paste a kick.com link" aria-label="Kick channel name" value="'+esc(start)+'">'+
+  '<button type="button" class="kickBtn" data-k-go>Watch<\/button><\/div>'+
+  '<div class="kickChips"><span>MY CHANNELS<\/span>'+
+  MY_KICK_CHANNELS.map(function(c){return '<button type="button" class="kickChip" data-k-chan="'+c[0]+'">'+esc(c[1])+"<\/button>"}).join("")+
+  '<button type="button" class="kickGhost" data-k-browse>Browse Kick.com<\/button>'+
+  '<button type="button" class="kickGhost" data-k-studio>Streamlabs studio<\/button><\/div>'+
+  '<div class="kickPlayer"><iframe data-k-frame title="Kick live player inside your laptop" '+
+  'allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen '+
+  'sandbox="allow-scripts allow-same-origin allow-presentation" referrerpolicy="strict-origin-when-cross-origin"><\/iframe><\/div>'+
+  '<div class="kickNote" data-k-note><\/div><\/div>';
+ var frame=$("[data-k-frame]",win.body),input=$("[data-k-q]",win.body),note=$("[data-k-note]",win.body);
+ function watch(chan){
+  var c=kickChannelFrom(chan);
+  if(!c){toast("Type a channel name","Example: yekani-liveplays — or paste a kick.com link.");input.focus();return}
+  input.value=c;
+  frame.src="https://player.kick.com/"+c+"?autoplay=true&muted=false";
+  $$("[data-k-chan]",win.body).forEach(function(b){b.classList.toggle("on",b.getAttribute("data-k-chan")===c)});
+  note.innerHTML="▶ Watching <b>kick.com/"+esc(c)+"<\/b> inside your laptop — not your phone app. "+
+   "If the player says offline, that channel is not live right now. To chat and follow, tap <b>Browse Kick.com<\/b> and sign in inside Edge. Kick needs internet (data or Wi-Fi).";
+ }
+ $("[data-k-go]",win.body).addEventListener("click",function(){watch(input.value)});
+ input.addEventListener("keydown",function(e){if(e.key==="Enter")watch(input.value)});
+ $$("[data-k-chan]",win.body).forEach(function(b){
+  b.addEventListener("click",function(){watch(b.getAttribute("data-k-chan"))});
+ });
+ $("[data-k-browse]",win.body).addEventListener("click",function(){openApp("browser","https://kick.com")});
+ $("[data-k-studio]",win.body).addEventListener("click",function(){openApp("streamlabs")});
+ win.onReopen=function(a){var c=kickChannelFrom(a);if(c)watch(c)};
+ watch(start);
+};
+
+var slState={scene:"Starting Soon",title:"Yekani_LivePlays LIVE — Minecraft house building! Follow + subscribe!",
+ category:"Minecraft",channel:"yekani-liveplays",overlay:true,camTested:false,micTested:false};
+var SL_SCENES={
+ "Starting Soon":"Stream starting soon — get ready!",
+ "Gameplay":"Live gameplay",
+ "Just Chatting":"Just chatting with Iviwe",
+ "Be Right Back":"Be right back — stay here!",
+ "Ending":"Thanks for watching — see you next stream!"
+};
+BUILDERS.streamlabs=function(win){
+ var stream=null,audioCtx=null,raf=0,micOn=false;
+ win.body.innerHTML='<div class="slWrap"><div class="slHead">'+tile("streamlabs")+
+  '<div><h3>Streamlabs<\/h3><p>Your streaming studio for Kick — scenes, camera, mic and stream title.<\/p><\/div>'+
+  '<span class="slStatus" data-sl-status><\/span><\/div>'+
+  '<div class="slBody">'+
+  '<div class="slStage"><video data-sl-video autoplay muted playsinline hidden><\/video>'+
+  '<span class="slLive" data-sl-live>PREVIEW<\/span>'+
+  '<div class="slSceneTxt" data-sl-scenetxt><\/div>'+
+  '<div class="slLower" data-sl-lower><\/div><\/div>'+
+  '<div class="slSec"><h4>Scenes — tap to switch the preview<\/h4><div class="slRow" data-sl-scenes>'+
+  Object.keys(SL_SCENES).map(function(s){return '<button type="button" class="slChip" data-sl-scene="'+esc(s)+'">'+esc(s)+"<\/button>"}).join("")+
+  "<\/div><\/div>"+
+  '<div class="slGrid">'+
+  '<div class="slCard"><h4>Stream setup<\/h4>'+
+  '<label for="slTitle">Stream title<\/label><input class="input" id="slTitle" data-sl-title type="text" value="'+esc(slState.title)+'">'+
+  '<label for="slCat">Category<\/label><select class="input" id="slCat" data-sl-cat>'+
+  ["Minecraft","Just Chatting","Football","Chipmunks IRL","Gaming","Music"].map(function(c){
+   return "<option"+(c===slState.category?" selected":"")+">"+c+"<\/option>"}).join("")+"<\/select>"+
+  '<label for="slChan">Kick channel<\/label><select class="input" id="slChan" data-sl-chan>'+
+  MY_KICK_CHANNELS.map(function(c){return '<option value="'+c[0]+'"'+(c[0]===slState.channel?" selected":"")+">"+esc(c[1])+" (kick.com/"+c[0]+")<\/option>"}).join("")+
+  "<\/select>"+
+  '<div class="slRow"><button type="button" class="slBtn" data-sl-copy>Copy stream title<\/button>'+
+  '<button type="button" class="slBtn" data-sl-overlay><\/button><\/div><\/div>'+
+  '<div class="slCard"><h4>Camera &amp; microphone test<\/h4>'+
+  '<div class="slRow" style="margin-bottom:12px"><button type="button" class="slBtn" data-sl-cam>Start camera preview<\/button>'+
+  '<button type="button" class="slBtn" data-sl-mic>Test microphone<\/button><\/div>'+
+  '<label>Microphone level<\/label><div class="slMeter"><i data-sl-meter><\/i><\/div>'+
+  '<p class="slNote" data-sl-devnote>Camera and mic preview stay inside this laptop — nothing is sent anywhere. '+
+  "Allow access if your phone asks.<\/p><\/div>"+
+  '<div class="slCard"><h4>Go-live checklist<\/h4><ul class="slCheck" data-sl-check><\/ul><\/div>'+
+  "<\/div>"+
+  '<div class="slRow"><button type="button" class="slGo" data-sl-golive><\/button>'+
+  '<button type="button" class="slBtn" data-sl-watch>Watch my channel on Kick<\/button>'+
+  '<button type="button" class="slBtn" data-sl-site>Open Streamlabs website<\/button><\/div>'+
+  '<p class="slNote"><b>How going live works:<\/b> this studio prepares your title, scene, camera and mic. '+
+  "To broadcast to Kick you still start the stream in Streamlabs Desktop or Upstream with your stream key <b>there<\/b> — "+
+  "never type your stream key into this laptop or share it with anyone. Going live and watching Kick need internet; "+
+  "the studio itself works data-free.<\/p>"+
+  "<\/div><\/div>";
+ var video=$("[data-sl-video]",win.body),sceneTxt=$("[data-sl-scenetxt]",win.body),
+  lower=$("[data-sl-lower]",win.body),status=$("[data-sl-status]",win.body),
+  titleIn=$("[data-sl-title]",win.body),catIn=$("[data-sl-cat]",win.body),chanIn=$("[data-sl-chan]",win.body),
+  check=$("[data-sl-check]",win.body),goBtn=$("[data-sl-golive]",win.body),
+  overlayBtn=$("[data-sl-overlay]",win.body),devNote=$("[data-sl-devnote]",win.body);
+ function paint(){
+  var net=netAllowed();
+  status.textContent=net?"INTERNET ON":"DATA-FREE · STUDIO WORKS OFFLINE";
+  status.classList.toggle("net",net);
+  sceneTxt.innerHTML="<b>"+esc(slState.scene)+"<\/b><span>"+esc(SL_SCENES[slState.scene])+"<\/span>";
+  $$("[data-sl-scene]",win.body).forEach(function(b){
+   b.classList.toggle("on",b.getAttribute("data-sl-scene")===slState.scene)});
+  lower.hidden=!slState.overlay;
+  lower.innerHTML=esc(slState.title||"Your stream title")+
+   "<small>"+esc(slState.category)+" · kick.com/"+esc(slState.channel)+"<\/small>";
+  overlayBtn.textContent=slState.overlay?"Hide title overlay":"Show title overlay";
+  goBtn.textContent=net?"Go live on Kick — open my channel":"Turn internet on & open Kick";
+  var items=[
+   [!!slState.title.trim(),"Stream title is set"],
+   [true,"Scene chosen: "+slState.scene],
+   [slState.camTested,"Camera preview tested"],
+   [slState.micTested,"Microphone tested"],
+   [net,"Internet on (needed to go live)"]
+  ];
+  check.innerHTML=items.map(function(it){
+   return '<li class="'+(it[0]?"done":"")+'"><i>✓<\/i><span>'+esc(it[1])+"<\/span><\/li>"}).join("");
+ }
+ $$("[data-sl-scene]",win.body).forEach(function(b){
+  b.addEventListener("click",function(){slState.scene=b.getAttribute("data-sl-scene");paint()});
+ });
+ titleIn.addEventListener("input",function(){slState.title=titleIn.value;paint()});
+ catIn.addEventListener("change",function(){slState.category=catIn.value;paint()});
+ chanIn.addEventListener("change",function(){slState.channel=chanIn.value;paint()});
+ overlayBtn.addEventListener("click",function(){slState.overlay=!slState.overlay;paint()});
+ $("[data-sl-copy]",win.body).addEventListener("click",function(){
+  var t=slState.title.trim();if(!t)return;
+  function done(){toast("Stream title copied","Paste it into Kick / Streamlabs when you go live.")}
+  if(navigator.clipboard&&navigator.clipboard.writeText)
+   navigator.clipboard.writeText(t).then(done,function(){toast("Copy this title",t)});
+  else toast("Copy this title",t);
+ });
+ function stopMedia(){
+  if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}
+  if(raf)cancelAnimationFrame(raf);raf=0;
+  if(audioCtx){try{audioCtx.close()}catch(e){}audioCtx=null}
+  micOn=false;video.hidden=true;video.srcObject=null;
+  var m=$("[data-sl-meter]",win.body);if(m)m.style.width="0";
+  var cb=$("[data-sl-cam]",win.body);if(cb)cb.textContent="Start camera preview";
+  var mb=$("[data-sl-mic]",win.body);if(mb)mb.textContent="Test microphone";
+ }
+ $("[data-sl-cam]",win.body).addEventListener("click",function(){
+  if(stream&&video.srcObject){stopMedia();devNote.textContent="Camera preview stopped.";paint();return}
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+   devNote.textContent="This browser cannot open the camera here. Open the Camera app on your desktop to test it.";return}
+  navigator.mediaDevices.getUserMedia({video:{facingMode:"user"},audio:false}).then(function(s){
+   stream=s;video.srcObject=s;video.hidden=false;slState.camTested=true;
+   $("[data-sl-cam]",win.body).textContent="Stop camera preview";
+   devNote.textContent="Camera preview is on — this is how viewers will see you. It stays inside your laptop.";
+   paint();
+  }).catch(function(){
+   devNote.textContent="Camera was blocked. Allow camera access if your phone asks, then tap Start camera preview again.";
+  });
+ });
+ $("[data-sl-mic]",win.body).addEventListener("click",function(){
+  if(micOn){stopMedia();devNote.textContent="Microphone test stopped.";paint();return}
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+   devNote.textContent="This browser cannot open the microphone here.";return}
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){
+   stream=s;micOn=true;slState.micTested=true;
+   $("[data-sl-mic]",win.body).textContent="Stop mic test";
+   devNote.textContent="Speak now — the level bar must move. Keep it in the green, not full red.";
+   var AC=window.AudioContext||window.webkitAudioContext;
+   if(AC){
+    audioCtx=new AC();
+    var src=audioCtx.createMediaStreamSource(s),an=audioCtx.createAnalyser();
+    an.fftSize=512;src.connect(an);
+    var buf=new Uint8Array(an.frequencyBinCount),meter=$("[data-sl-meter]",win.body);
+    (function tick(){
+     if(!micOn)return;
+     an.getByteTimeDomainData(buf);
+     var peak=0;for(var i=0;i<buf.length;i++){var d=Math.abs(buf[i]-128);if(d>peak)peak=d}
+     meter.style.width=Math.min(100,Math.round(peak/128*160))+"%";
+     raf=requestAnimationFrame(tick);
+    })();
+   }
+   paint();
+  }).catch(function(){
+   devNote.textContent="Microphone was blocked. Allow microphone access if your phone asks, then tap Test microphone again.";
+  });
+ });
+ function needNet(open){
+  if(netAllowed()){open();return}
+  if(!navigator.onLine){toast("No internet","Kick needs data or Wi-Fi. The Streamlabs studio still works data-free.");return}
+  setDataFree(false);paint();open();
+ }
+ goBtn.addEventListener("click",function(){
+  needNet(function(){
+   toast("Opening Kick inside your laptop","Sign in on Kick, set your title, then start the stream in Streamlabs Desktop / Upstream.");
+   openApp("browser","https://kick.com/"+slState.channel);
+  });
+ });
+ $("[data-sl-watch]",win.body).addEventListener("click",function(){
+  needNet(function(){openApp("kick",slState.channel)});
+ });
+ $("[data-sl-site]",win.body).addEventListener("click",function(){
+  needNet(function(){openApp("browser","https://streamlabs.com")});
+ });
+ win.onReopen=function(){paint()};
+ win.cleanup=stopMedia;
+ paint();
+};
+</script>
+<script>
+"use strict";
 /* ===== Play Store downloads SHOW and really install on the desktop ===== */
 var _renderDesktopOff=renderDesktop;
 renderDesktop=function(){
@@ -4180,8 +4476,23 @@ uninstallPlayApp=function(id){
 window.addEventListener("storage",function(e){
  if(e.key===PLAY_STORE_KEY)applySavedPlayApps(savedPlayApps());
 });
+/* Kick + Streamlabs come installed for Iviwe: seed them once into the
+   saved installs (first icons on the desktop). After that, uninstalling
+   them is respected — they are not forced back. If storage is blocked,
+   they install for this session. */
+var _kickSlBlocked=false;
+try{
+ if(!window.localStorage.getItem("lenovo-laptop-kick-streamlabs-v1")){
+  var _seedIds=savedPlayApps();
+  ["streamlabs","kick"].forEach(function(id){
+   if(_seedIds.indexOf(id)<0)_seedIds.unshift(id);
+  });
+  window.localStorage.setItem(PLAY_STORE_KEY,JSON.stringify(_seedIds));
+  window.localStorage.setItem("lenovo-laptop-kick-streamlabs-v1","1");
+ }
+}catch(e){_kickSlBlocked=true}
 /* Restore on load: saved apps back on the desktop, first icons, MY APP */
-applySavedPlayApps(savedPlayApps());
+applySavedPlayApps(_kickSlBlocked?["kick","streamlabs"]:savedPlayApps());
 
 /* ===== Everything stays INSIDE the laptop — never a phone app =====
    window.open and every link are routed into Microsoft Edge / the laptop
@@ -4195,6 +4506,15 @@ function openInsideLaptop(url){
  if(isYouTubeUrl(u)){
   openApp("youtube",youtubeIdFrom(u)||"amapiano mix");
   toast("YouTube inside your laptop ▶","Playing here in the laptop browser, not your phone app.");
+  return null;
+ }
+ if(isKickUrl(u)){
+  openApp("kick",kickChannelFrom(u)||"yekani-liveplays");
+  toast("Kick inside your laptop","Watching here in the laptop, not your phone app.");
+  return null;
+ }
+ if(isStreamlabsUrl(u)){
+  openApp("streamlabs");
   return null;
  }
  if(/^mailto:/i.test(u)){
