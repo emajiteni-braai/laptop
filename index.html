@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="description" content="Iviwe Lenovo Laptop — modern Windows 12, more than Windows 11: Play Store to download laptop apps, Lenovo Vantage, Microsoft Edge, Word, Excel, Files, Downloads and Camera, in landscape.">
+<meta name="description" content="Lenovo laptop, Windows 12 — data-free and works without internet: search inside your laptop for apps, files and the guide, Play Store downloads install onto the desktop, YouTube plays inside the laptop browser, full screen with no top bar.">
 <meta name="theme-color" content="#0a2a5e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -558,7 +558,6 @@ h2,h3,h4,.heroBand h3,#startMenu h4{font-family:"Segoe UI Variable Display","Seg
 .phraseRow .grow{flex:1;min-width:0}.phraseRow b{display:block;font-size:15px}
 .codeArea{width:100%;min-height:200px;border:1px solid #2c3c5c;border-radius:13px;background:#0d1526;color:#d7e6fa;padding:15px;font-family:Consolas,"Courier New",monospace;font-size:14px;line-height:1.6;resize:vertical}
 </style>
-<style>\n  body{font-family:Arial;text-align:center;background:#071a3d;color:#fff;padding:40px}\n  h1{color:#4cc2ff}\n  button{background:#0b57d0;color:#fff;border:0;border-radius:20px;padding:12px 26px;font-size:16px}\n</style>
 </head>
 <body>
 <div id="desktop" aria-label="Laptop desktop">
@@ -940,7 +939,7 @@ BUILDERS.browser=function(win,arg){
   '<button type="button" class="btn" data-a="ext" aria-label="Open in new tab" title="Open in new tab">↗<\/button><\/div>'+
   '<div class="noteBar" data-a="note">If this page stays blank, the site blocks inside view — tap <b>↗<\/b> at the top to open it in a new tab.<\/div>'+
   '<div class="browserView"><div class="newTab" data-a="newtab"><\/div>'+
-  '<iframe class="browserFrame" data-a="frame" title="Web page" hidden sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-downloads"><\/iframe><\/div><\/div>';
+  '<iframe class="browserFrame" data-a="frame" title="Web page" hidden sandbox="allow-scripts allow-same-origin allow-forms allow-downloads"><\/iframe><\/div><\/div>';
  var frame=$('[data-a=frame]',win.body),newTab=$('[data-a=newtab]',win.body),addr=$('[data-a=addr]',win.body),note=$('[data-a=note]',win.body);
  var history=[],hIndex=-1,current="";
  var shortcuts=[["Google","https://www.google.com","#4285f4","G"],["YouTube","https://www.youtube.com","#e81123","▶"],["Wikipedia","https://en.wikipedia.org","#333","W"],["WhatsApp","https://web.whatsapp.com","#25d366","✆"],["Facebook","https://www.facebook.com","#1877f2","f"],["TikTok","https://www.tiktok.com","#111","♪"],["News24","https://www.news24.com","#c00","N"],["Maps","https://www.openstreetmap.org","#7ebc6f","◎"]];
@@ -1555,7 +1554,7 @@ Object.assign(APPS,{
  word:{name:"Word",icon:"word",color:"linear-gradient(145deg,#2b579a,#185abd)",desc:"Write documents with headings and bold. Save to Documents or download."},
  excel:{name:"Excel",icon:"excel",color:"linear-gradient(145deg,#217346,#0f5c2e)",desc:"Spreadsheet with formulas like =SUM(A1:A5). Download as CSV."},
  powerpoint:{name:"PowerPoint",icon:"ppt",color:"linear-gradient(145deg,#d24726,#a82e12)",desc:"Make slides and present them full screen."},
- mail:{name:"Outlook",icon:"mail",color:"linear-gradient(145deg,#0072c6,#004578)",desc:"Write email and send it with your phone mail app. Save drafts."},
+ mail:{name:"Outlook",icon:"mail",color:"linear-gradient(145deg,#0072c6,#004578)",desc:"Write email inside your laptop. Copy it into Gmail in Edge to send. Save drafts."},
  calendarapp:{name:"Calendar",icon:"calendar",color:"linear-gradient(145deg,#8764b8,#5c2e91)",desc:"Month calendar. Add events for this session."},
  teams:{name:"Microsoft Teams",icon:"teams",color:"linear-gradient(145deg,#6264a7,#3d3e7a)",desc:"Chat and meetings. Opens Teams on the web to sign in."},
  onedrive:{name:"OneDrive",icon:"cloud",color:"linear-gradient(145deg,#28a8ea,#0364b8)",desc:"Your folders in one place. Upload files and check storage."},
@@ -1891,12 +1890,12 @@ BUILDERS.media=function(win){
 /* ===== Outlook ===== */
 BUILDERS.mail=function(win){
  win.body.innerHTML='<div class="pad" style="max-width:820px;margin:0 auto">'+
-  '<div class="heroBand" style="background:linear-gradient(135deg,#0072c6,#003a63)"><h3>Outlook<\/h3><p>Write an email here. Send opens your phone mail app with everything filled in.<\/p><\/div>'+
+  '<div class="heroBand" style="background:linear-gradient(135deg,#0072c6,#003a63)"><h3>Outlook<\/h3><p>Write an email here, inside your laptop. Copy it and paste it into Gmail in Microsoft Edge to send — nothing jumps to a phone app.<\/p><\/div>'+
   '<div class="card"><div style="display:grid;gap:10px">'+
   '<input class="input" data-a="to" type="email" placeholder="To — email address" aria-label="To">'+
   '<input class="input" data-a="subject" type="text" placeholder="Subject" aria-label="Subject">'+
   '<textarea class="input" data-a="body" rows="9" placeholder="Write your email…" aria-label="Email body" style="resize:vertical;line-height:1.6"><\/textarea><\/div>'+
-  '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:13px"><button type="button" class="btn primary" data-a="send">Send email<\/button>'+
+  '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:13px"><button type="button" class="btn primary" data-a="send">Copy email to send in Edge<\/button>'+
   '<button type="button" class="btn" data-a="draft">Save draft to Documents<\/button>'+
   '<button type="button" class="btn" data-a="clear">Clear<\/button><\/div>'+
   '<p class="muted" style="margin:13px 0 0;line-height:1.6">To read your inbox, open your mail in Microsoft Edge and sign in there. Drafts saved here stay in Documents for this session — download them to keep them.<\/p>'+
@@ -1904,9 +1903,12 @@ BUILDERS.mail=function(win){
  function val(k){return $('[data-a='+k+']',win.body).value.trim()}
  $('[data-a=send]',win.body).addEventListener("click",function(){
   if(!val("to")){toast("Add an email address","Type who the email is to first.");return}
-  var a=document.createElement("a");
-  a.href="mailto:"+encodeURIComponent(val("to"))+"?subject="+encodeURIComponent(val("subject"))+"&body="+encodeURIComponent(val("body"));
-  document.body.appendChild(a);a.click();a.remove();
+  var text="To: "+val("to")+"\nSubject: "+val("subject")+"\n\n"+val("body");
+  addToFolder(FOLDERS.Documents,textFile((val("subject")||"Email")+".txt",text));
+  refreshIfOpen("explorer");
+  function done(){toast("Email ready inside your laptop","Saved to Documents and copied. Open Gmail in Microsoft Edge and paste it to send — no phone app opened.")}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(done,function(){done()});
+  else done();
  });
  $('[data-a=draft]',win.body).addEventListener("click",function(){
   var name=(val("subject")||"Email draft")+".txt";
@@ -2236,7 +2238,7 @@ BUILDERS.maps=function(win){
   '<button type="button" class="btn primary" data-a="go">Search in Edge<\/button>'+
   '<button type="button" class="btn" data-a="here">📍 My location<\/button><\/div>'+
   '<div class="browserView"><iframe class="browserFrame" data-a="frame" title="Map of Philippi, Cape Town" '+
-  'src="https://www.openstreetmap.org/export/embed.html?bbox=18.42%2C-34.08%2C18.72%2C-33.92&layer=mapnik&marker=-34.003%2C18.572"><\/iframe><\/div>'+
+  'sandbox="allow-scripts allow-same-origin" src="https://www.openstreetmap.org/export/embed.html?bbox=18.42%2C-34.08%2C18.72%2C-33.92&layer=mapnik&marker=-34.003%2C18.572"><\/iframe><\/div>'+
   '<div class="statusBar"><span>Philippi, Cape Town · © OpenStreetMap contributors · drag to move, pinch or scroll to zoom<\/span><\/div><\/div>';
  function search(){
   var q=$('[data-a=q]',win.body).value.trim();if(!q){toast("Type a place","For example: Mitchells Plain, Cape Town");return}
@@ -2887,7 +2889,7 @@ BUILDERS.playstore=function(win){
   '<div class="psSearch"><input class="input" data-a="q" type="search" placeholder="Search apps — YouTube, WhatsApp, games…" aria-label="Search Play Store apps"><\/div>'+
   '<div class="psChips" data-a="chips"><\/div><\/div>'+
   '<div data-a="body"><\/div>'+
-  '<p class="psFoot">Apps you download install onto this laptop desktop and Start menu for this session. '+
+  '<p class="psFoot">Apps you download install onto this laptop desktop and Start menu, and stay there after you close and reopen your laptop. '+
   'Popular apps open inside Microsoft Edge and use your phone data or Wi-Fi. Tools, creative apps and games work inside the laptop, most without internet.<\/p><\/div>';
  var body=$('[data-a=body]',win.body),chips=$('[data-a=chips]',win.body);
  var cats=["All","Popular","Tools","Creative","Games","My apps"];
@@ -2935,7 +2937,7 @@ BUILDERS.playstore=function(win){
   chips.innerHTML=cats.map(function(c){return '<button type="button" class="psChip'+(cat===c?" on":"")+'" data-cat="'+c+'">'+
    (c==="My apps"?"My apps ("+myCount()+")":c)+"<\/button>"}).join("");
   $$("[data-cat]",chips).forEach(function(b){b.addEventListener("click",function(){cat=b.getAttribute("data-cat");detail=null;render()})});
-  $('[data-a=mycount]',win.body).textContent=myCount()+" apps downloaded";
+  $('[data-a=mycount]',win.body).textContent=myCount()+(myCount()===1?" app downloaded":" apps downloaded");
  }
  function render(){
   renderChips();
@@ -3009,10 +3011,10 @@ function makeWebApp(id){
    '<br>It opens inside Microsoft Edge and uses your phone data or Wi-Fi.<\/p>'+
    '<div style="display:flex;gap:9px;justify-content:center;flex-wrap:wrap">'+
    '<button type="button" class="btn primary" data-a="open" style="border-radius:21px;padding:11px 26px;font-weight:700">Open '+esc(a.name)+'<\/button>'+
-   '<button type="button" class="btn" data-a="tab" style="border-radius:21px;padding:11px 22px">Open in new tab ↗<\/button><\/div><\/div>';
+   '<button type="button" class="btn" data-a="tab" style="border-radius:21px;padding:11px 22px">Stay inside laptop<\/button><\/div><\/div>';
   function go(){openApp("browser",c.url)}
   $('[data-a=open]',win.body).addEventListener("click",go);
-  $('[data-a=tab]',win.body).addEventListener("click",function(){window.open(c.url,"_blank","noopener")});
+  $('[data-a=tab]',win.body).addEventListener("click",go);
   setTimeout(go,450);
  };
 }
@@ -3537,6 +3539,711 @@ if(FOLDERS.Documents.children[0]&&FOLDERS.Documents.children[0].content.indexOf(
  FOLDERS.Documents.children[0].size=new Blob([FOLDERS.Documents.children[0].content]).size;
 }
 
+</script>
+<style>
+/* ===== Data-free mode + offline search inside the laptop ===== */
+.offBanner{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px;padding:11px 14px;border-radius:14px;
+ background:rgba(19,115,51,.32);border:1px solid rgba(126,231,135,.55);color:#eaffef;font-size:13px;line-height:1.45}
+.offBanner b{font-size:13.5px}
+.offBanner button{margin-left:auto;min-height:38px;padding:7px 15px;border-radius:19px;border:1px solid rgba(255,255,255,.55);
+ background:rgba(255,255,255,.14);color:#fff;font-size:13px;font-weight:600}
+.offBanner button:hover{background:rgba(255,255,255,.28)}
+.srGroup{margin:16px 2px 8px;font-size:13px;font-weight:700;color:#e8eff9}
+.srItem{display:flex;gap:12px;align-items:center;flex-wrap:wrap;width:100%;text-align:left;border:1px solid rgba(255,255,255,.16);
+ background:rgba(255,255,255,.09);color:#fff;border-radius:14px;padding:11px 13px;margin-bottom:7px;font-family:inherit;min-height:62px}
+.srItem:hover{background:rgba(255,255,255,.19)}
+.srItem .tile{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;flex:0 0 auto}
+.srItem .tile svg{width:26px;height:26px}
+.srItem .srIco{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;flex:0 0 auto;font-size:21px;background:rgba(255,255,255,.16)}
+.srItem .grow{flex:1 1 170px;min-width:0}
+.srItem b{display:block;font-size:14.5px;word-break:break-word}
+.srItem small{display:block;color:#c9d8ec;font-size:12.5px;line-height:1.45;margin-top:2px;word-break:break-word}
+.srTag{flex:0 0 auto;margin-left:auto;font-size:11px;font-weight:700;padding:4px 9px;border-radius:11px;background:rgba(126,231,135,.25);color:#b7f4c0;border:1px solid rgba(126,231,135,.5)}
+.srTag.web{background:rgba(255,185,0,.2);color:#ffe1a1;border-color:rgba(255,185,0,.55)}
+.srLight .srGroup{color:#17233a}
+.srLight .srItem{background:#fff;border-color:#e2e7f0;color:#17233a;box-shadow:0 2px 8px rgba(20,40,80,.05)}
+.srLight .srItem:hover{border-color:#9ec5ef;background:#f4f9ff}
+.srLight .srItem small{color:#5b6575}
+.srLight .srItem .srIco{background:#eef3fa}
+.srLight .srTag{background:#e6f4ea;color:#137333;border-color:#a8dab5}
+.srLight .srTag.web{background:#fef7e0;color:#8a6100;border-color:#f0dfa8}
+.myAppsRow{display:flex;gap:7px;flex-wrap:wrap}
+.myAppsRow button{display:flex;align-items:center;gap:9px;border:1px solid rgba(126,231,135,.55);background:rgba(19,115,51,.3);
+ color:#fff;border-radius:12px;padding:7px 13px 7px 8px;font-size:13.5px;font-weight:600;min-height:46px}
+.myAppsRow button:hover{background:rgba(19,115,51,.5)}
+.myAppsRow .tile{width:32px;height:32px;border-radius:9px;display:grid;place-items:center}
+.myAppsRow .tile svg{width:20px;height:20px}
+.dicon{position:relative}
+.dicon .newBadge{position:absolute;top:2px;right:4px;background:#137333;color:#fff;font-size:9.5px;font-weight:800;
+ letter-spacing:.4px;padding:2px 6px;border-radius:8px;border:1px solid rgba(255,255,255,.7);text-shadow:none;z-index:2}
+@keyframes iconPop{0%{transform:scale(.6)}55%{transform:scale(1.18)}100%{transform:scale(1)}}
+.dicon.justInstalled{animation:iconPop .55s ease-out;background:rgba(19,115,51,.35);border-color:rgba(126,231,135,.8)}
+@media (prefers-reduced-motion:reduce){.dicon.justInstalled{animation:none}}
+#icons{overflow-y:auto;scrollbar-width:none}
+#icons::-webkit-scrollbar{display:none}
+.ytWrap{display:flex;flex-direction:column;height:100%;background:#0f0f0f;color:#fff}
+.ytBar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 14px;background:#181818;border-bottom:1px solid #2c2c2c}
+.ytBar .ytLogo{font-weight:800;font-size:19px;letter-spacing:-.3px;white-space:nowrap}
+.ytBar .ytLogo i{font-style:normal;background:#ff0033;color:#fff;border-radius:7px;padding:1px 7px;margin-right:6px;font-size:15px}
+.ytBar .input{flex:1;min-width:170px;border-radius:22px;background:#121212;border-color:#3a3a3a;color:#fff;padding:10px 17px}
+.ytBar .input::placeholder{color:#aaa}
+.ytChips{display:flex;gap:8px;flex-wrap:wrap;padding:10px 14px;background:#181818}
+.ytChip{min-height:38px;padding:7px 15px;border-radius:19px;border:1px solid #3a3a3a;background:#272727;color:#fff;font-size:13px;font-weight:600}
+.ytChip:hover{background:#3d3d3d}
+.ytPlayer{flex:1;min-height:0;background:#000}
+.ytPlayer iframe{width:100%;height:100%;border:0;display:block}
+.ytNote{padding:9px 14px;background:#181818;color:#c9c9c9;font-size:12.5px;line-height:1.5}
+.offCard{max-width:560px;margin:34px auto;padding:28px 24px;text-align:center;background:#fff;border:1px solid #e2e7f0;border-radius:20px}
+.offCard .big{font-size:46px;display:block;margin-bottom:10px}
+.offCard h3{margin:0 0 8px;font-size:21px;color:#17233a}
+.offCard p{color:#5b6575;line-height:1.65;font-size:14px;margin:0 0 18px}
+.offCard .row{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
+.toast .toastBtn{margin-top:9px;min-height:38px;padding:7px 18px;border-radius:19px;border:0;background:#137333;color:#fff;font-weight:700;font-size:13px}
+</style>
+<script>
+"use strict";
+/* ===== Data-free mode: use the laptop without internet =====
+   Data-free is ON by default. Everything inside the laptop — apps, files,
+   Word/Excel, Camera, Paint, games, Play Store downloads, the parts and
+   how-to guide — works with no data. Search looks INSIDE the laptop
+   (apps + files + guide + parts), never the web, so it works offline.
+   Websites, YouTube, Weather and Maps need internet: they stay blocked
+   until Iviwe turns data-free off in quick settings / Settings.
+   No top bar: full screen on first tap + fullscreen display in the
+   manifest, so the phone bar does not show over the laptop. */
+var dataFree=true;
+var WEB_ONLY={youtube:1,whatsapp:1,tiktok:1,facebook:1,instagram:1,spotify:1,gmail:1,gdrive:1,news:1,teams:1,weather:1,maps:1};
+function netAllowed(){return !dataFree&&navigator.onLine}
+function netStatusText(){
+ if(!navigator.onLine)return "Offline — no internet. Your laptop still works data-free.";
+ if(dataFree)return "Data-free mode ON — no data is being used. Search, apps, files and the guide work inside the laptop.";
+ return "Internet ON — websites and YouTube use your phone data or Wi-Fi.";
+}
+function stripHtml(s){return String(s||"").replace(/<[^>]*>/g," ").replace(/&nbsp;/g," ").replace(/\s+/g," ").trim()}
+function searchTokens(q){return q.toLowerCase().split(/[^a-z0-9]+/).filter(function(t){return t.length>1})}
+function matchScore(title,body,q,tokens){
+ var t=title.toLowerCase(),b=body.toLowerCase(),score=0;
+ if(t===q)score+=120; else if(t.indexOf(q)===0)score+=80; else if(t.indexOf(q)>=0)score+=55;
+ if(b.indexOf(q)>=0)score+=25;
+ var wb=new RegExp("\\b"+q.replace(/[^a-z0-9 ]/g,"")+"\\b");
+ if(wb.test(t))score+=70; else if(wb.test(b))score+=35;
+ for(var i=0;i<tokens.length;i++){
+  if(t.indexOf(tokens[i])>=0)score+=18;
+  else if(b.indexOf(tokens[i])>=0)score+=7;
+  else return 0; /* every word must be found somewhere */
+ }
+ return score;
+}
+function snippet(body,q){
+ var b=stripHtml(body),low=b.toLowerCase(),i=low.indexOf(q);
+ if(i<0){var tk=searchTokens(q);for(var k=0;k<tk.length;k++){i=low.indexOf(tk[k]);if(i>=0)break}}
+ if(i<0)return b.slice(0,110)+(b.length>110?"…":"");
+ var s=Math.max(0,i-42),e=Math.min(b.length,i+q.length+68);
+ return (s>0?"…":"")+b.slice(s,e)+(e<b.length?"…":"");
+}
+var SETTING_TOPICS=[
+ ["Data-free mode / no internet","Use the laptop without data. Search, apps, files and the guide work inside. Turn internet on only for websites and YouTube.","settings"],
+ ["Wallpaper","Change the desktop picture in Settings.","settings"],
+ ["Brightness","Make the screen brighter or dimmer in Settings or quick settings.","settings"],
+ ["Storage — 64 GB","See Local Disk (C:) and how much space your files use in This PC.","thispc"],
+ ["Battery","Battery percentage, power mode and conservation mode in Lenovo Vantage.","vantage"],
+ ["Landscape full screen","Turn the phone sideways, no top bar, like a real laptop screen.","settings"],
+ ["Keyboard","On-screen laptop keyboard from the taskbar keyboard icon.","settings"],
+ ["Download apps — Play Store","Install free laptop apps. They show on your desktop and in Start.","playstore"]
+];
+function offlineSearch(qRaw){
+ var q=String(qRaw||"").trim().toLowerCase(),tokens=searchTokens(q),out=[];
+ if(!q)return out;
+ Object.keys(APPS).forEach(function(id){
+  var a=APPS[id],cat=(typeof catalogItem==="function")?catalogItem(id):null;
+  var body=a.desc+" "+(cat?cat.cat+" "+cat.dev+" "+cat.feat.join(" "):"")+(WEB_ONLY[id]?" needs internet web":" works without internet data-free offline");
+  var s=matchScore(a.name,body,q,tokens);if(!s)return;
+  out.push({kind:"app",id:id,title:a.name,score:s+10,
+   sub:snippet(a.desc,q),
+   tag:id==="youtube"?"Inside laptop · needs internet":installed[id]?(WEB_ONLY[id]?"Installed · needs internet":"Installed · data-free"):(cat?"Play Store · tap to download":"App"),
+   web:!!WEB_ONLY[id]});
+ });
+ (function walk(folder,path){
+  folder.children.forEach(function(f){
+   var body=(f.content||"")+" "+path+" "+f.kind;
+   var s=matchScore(f.name,body,q,tokens);
+   if(s)out.push({kind:"file",node:f,title:f.name,score:s+10,
+    sub:path+" · "+(f.kind==="folder"?"Folder":fmtSize(f.size))+(f.content?" — "+snippet(f.content,q):""),
+    tag:"File · data-free"});
+   if(f.kind==="folder")walk(f,path+" › "+f.name);
+  });
+ })(FS,"Home");
+ laptopGuideData().forEach(function(g,i){
+  var body=g.points.map(stripHtml).join(" ");
+  var s=matchScore(g.title,body,q,tokens);if(!s)return;
+  out.push({kind:"guide",index:i,title:g.title,score:s,sub:snippet(body,q),tag:"Guide · data-free"});
+ });
+ laptopPartsData().forEach(function(p){
+  var body=p.tag+" "+p.what+" "+p.good+" "+p.here;
+  var s=matchScore(p.name,body,q,tokens);if(!s)return;
+  out.push({kind:"part",id:p.id,title:p.name,score:s,sub:p.tag+" — "+snippet(p.what,q),tag:"Laptop parts · data-free"});
+ });
+ SETTING_TOPICS.forEach(function(t){
+  var s=matchScore(t[0],t[1],q,tokens);if(!s)return;
+  out.push({kind:"setting",id:t[2],title:t[0],score:s,sub:t[1],tag:"Setting · data-free"});
+ });
+ out.sort(function(a,b){return b.score-a.score});
+ return out.slice(0,40);
+}
+function resultIconHTML(r){
+ if(r.kind==="app")return tile(r.id);
+ var ico=r.kind==="file"?fileIcon(r.node):r.kind==="guide"?"📖":r.kind==="part"?"🔩":"⚙️";
+ return '<span class="srIco" aria-hidden="true">'+ico+"<\/span>";
+}
+function resultsHTML(results,q){
+ if(!results.length)return '<div class="empty" style="color:#c9d8ec"><span class="big">🔍<\/span>'+
+  "Nothing inside your laptop matches “"+esc(q)+"”.<br>Try an app name, a file, “RAM”, “battery” or “save”.<\/div>";
+ var groups=[["app","Apps"],["file","Files"],["guide","How-to guide"],["part","Laptop parts"],["setting","Settings"]];
+ var html="";
+ groups.forEach(function(g){
+  var list=results.filter(function(r){return r.kind===g[0]});
+  if(!list.length)return;
+  html+='<h4 class="srGroup">'+g[1]+"<\/h4>"+list.map(function(r){
+   return '<button type="button" class="srItem" data-result="'+results.indexOf(r)+'">'+resultIconHTML(r)+
+    '<span class="grow"><b>'+esc(r.title)+"<\/b><small>"+esc(r.sub)+"<\/small><\/span>"+
+    '<span class="srTag'+(r.web?" web":"")+'">'+esc(r.tag)+"<\/span><\/button>";
+  }).join("");
+ });
+ return html;
+}
+function wireResults(root,results){
+ $$("[data-result]",root).forEach(function(b){
+  b.addEventListener("click",function(){activateResult(results[+b.getAttribute("data-result")])});
+ });
+}
+function activateResult(r){
+ if(!r)return;
+ hidePanels();hideKeyboard();
+ if(r.kind==="app"){openApp(r.id);return}
+ if(r.kind==="file"){
+  if(r.node.kind==="folder"&&FOLDERS[r.node.name])openApp("explorer",r.node.name);
+  else if(r.node.kind==="folder")openApp("explorer");
+  else openFile(r.node);
+  return;
+ }
+ if(r.kind==="setting"){openApp(r.id);return}
+ var w=openApp("settings",r.kind==="guide"?"guide":"parts");
+ setTimeout(function(){
+  if(!w||!w.body)return;
+  if(r.kind==="guide"){
+   var steps=$$(".guideStep",w.body),step=steps[r.index];
+   if(step){step.open=true;step.scrollIntoView({block:"start"})}
+  }else{
+   var chip=w.body.querySelector('.insideChip[data-part="'+r.id+'"],.partCard[data-part="'+r.id+'"]');
+   if(chip)chip.click();
+   var detail=w.body.querySelector("[data-part-detail]");
+   if(detail)detail.scrollIntoView({block:"nearest"});
+  }
+ },220);
+}
+function openOfflineSearch(q){
+ hidePanels();hideKeyboard();
+ renderStart(String(q||"").trim().toLowerCase());
+ var m=$("#startMenu");m.hidden=false;
+ var i=$("[data-startq]",m);if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}
+}
+function downloadedApps(){
+ return PLAY_CATALOG.filter(function(c){return installed[c.id]});
+}
+/* Start / Search: offline search inside apps, files and guide */
+var _renderStartOff=renderStart;
+renderStart=function(q){
+ var m=$("#startMenu");
+ if(!q){
+  _renderStartOff(q);
+  var input=$("[data-startq]",m);
+  if(input){
+   input.placeholder="Search inside laptop — apps, files, guide (data-free)";
+   input.setAttribute("aria-label","Search inside your laptop, data-free");
+   var banner=document.createElement("div");banner.className="offBanner";
+   banner.innerHTML="<span>🟢 <b>"+(dataFree?"Data-free — works without internet":"Internet is ON")+"<\/b><br>"+esc(netStatusText())+"<\/span>"+
+    '<button type="button" data-off-toggle>'+(dataFree?"Turn internet on":"Turn data-free on")+"<\/button>";
+   input.insertAdjacentElement("afterend",banner);
+   $("[data-off-toggle]",banner).addEventListener("click",function(){setDataFree(!dataFree);renderStart("")});
+   var mine=downloadedApps();
+   if(mine.length){
+    var h=document.createElement("h4");h.textContent="My downloaded apps — on your desktop";
+    var row=document.createElement("div");row.className="myAppsRow";
+    row.innerHTML=mine.map(function(c){
+     return '<button type="button" data-myapp="'+c.id+'">'+tile(c.id)+esc(APPS[c.id].name)+"<\/button>";
+    }).join("");
+    banner.insertAdjacentElement("afterend",row);
+    row.insertAdjacentElement("beforebegin",h);
+    $$("[data-myapp]",row).forEach(function(b){
+     b.addEventListener("click",function(){openApp(b.getAttribute("data-myapp"))});
+    });
+   }
+  }
+  return;
+ }
+ var results=offlineSearch(q);
+ m.innerHTML='<input class="input" data-startq type="search" placeholder="Search inside laptop — apps, files, guide (data-free)" '+
+  'aria-label="Search inside your laptop, data-free" value="'+esc(q)+'">'+
+  '<div class="offBanner"><span>🔍 <b>Searching inside your laptop<\/b> — apps, files, guide and parts. '+
+  "No internet, no data used.<\/span><\/div>"+
+  '<div data-results>'+resultsHTML(results,q)+"<\/div>"+
+  '<p style="color:#93a7c2;font-size:12.5px;line-height:1.55;margin:14px 2px 0">'+
+  "Websites and YouTube need internet. Turn data-free off in quick settings when you want them.<\/p>";
+ wireResults(m,results);
+ var inp=$("[data-startq]",m);
+ inp.addEventListener("input",function(){
+  var v=inp.value;renderStart(v.trim().toLowerCase());
+  var ni=$("[data-startq]",m);ni.focus();ni.setSelectionRange(ni.value.length,ni.value.length);
+ });
+ inp.addEventListener("keydown",function(e){
+  if(e.key==="Enter"&&results.length)activateResult(results[0]);
+ });
+};
+/* Data-free toggle: quick settings, Settings, tray, widget */
+function setDataFree(on){
+ dataFree=!!on;
+ renderNet();updateWidgetChip();
+ toast(on?"Data-free mode ON 🟢":"Internet ON",
+  on?"No data will be used. Apps, files, search and the guide work inside your laptop.":
+     (navigator.onLine?"Websites, YouTube, Weather and Maps can now use your phone data or Wi-Fi.":
+      "Internet is allowed, but your phone is offline right now. The laptop still works data-free."));
+}
+var _renderQuickOff=renderQuick;
+renderQuick=function(){
+ _renderQuickOff();
+ var p=$("#quickPanel"),grid=p.querySelector(".qGrid");
+ if(grid&&!grid.querySelector('[data-q="datafree"]')){
+  var b=document.createElement("button");b.type="button";
+  b.className="qTile"+(dataFree?" on":"");b.setAttribute("data-q","datafree");
+  b.innerHTML="<b>🟢 Data-free<\/b><small>"+(dataFree?"ON — works without internet, no data used":"OFF — internet uses phone data / Wi-Fi")+"<\/small>";
+  b.addEventListener("click",function(){setDataFree(!dataFree);renderQuick()});
+  grid.insertBefore(b,grid.firstChild);
+ }
+ var note=p.querySelector("p");
+ if(note)note.textContent=netStatusText()+" Tap Data-free to switch.";
+};
+var _renderNetOff=renderNet;
+renderNet=function(){
+ _renderNetOff();
+ var btn=$("#netBtn");
+ btn.title=netStatusText();
+ btn.setAttribute("aria-label",dataFree?"Data-free mode on — no internet used. Quick settings":"Internet and quick settings");
+};
+function updateWidgetChip(){
+ var w=$("#deskWidget");if(!w)return;
+ var chip=w.querySelector("[data-dw-net]");
+ if(!chip){
+  chip=document.createElement("span");chip.className="dwChip";chip.setAttribute("data-dw-net","1");
+  var row=w.querySelector(".dwRow");if(row)row.appendChild(chip);
+ }
+ chip.innerHTML=dataFree?"<b>Data-free<\/b> · no internet needed":"Internet ON";
+}
+window.addEventListener("offline",function(){renderNet();updateWidgetChip()});
+window.addEventListener("online",function(){renderNet();updateWidgetChip()});
+var _settingsOff=BUILDERS.settings;
+BUILDERS.settings=function(win){
+ _settingsOff(win);
+ var pad=$(".pad",win.body);if(!pad||pad.querySelector(".dataFreeCard"))return;
+ var card=document.createElement("div");card.className="card dataFreeCard";card.style.marginBottom="14px";
+ card.innerHTML='<h3 class="sec">🟢 Data-free — use without internet<\/h3>'+
+  '<p class="muted" style="margin:0 0 12px;line-height:1.65" data-a="dfText"><\/p>'+
+  '<div style="display:flex;gap:8px;flex-wrap:wrap">'+
+  '<button type="button" class="btn primary" data-a="dfToggle" style="border-radius:20px"><\/button>'+
+  '<button type="button" class="btn" data-a="dfSearch" style="border-radius:20px">🔍 Search inside laptop<\/button><\/div>';
+ var first=pad.firstChild;
+ if(first&&first.classList&&first.classList.contains("win12card"))first.insertAdjacentElement("afterend",card);
+ else pad.insertBefore(card,first);
+ function paint(){
+  $('[data-a=dfText]',card).textContent=netStatusText()+
+   " Search looks inside your apps, files, guide and laptop parts, so it works with no data. "+
+   "Downloaded Play Store tools and games also work inside. Only websites, YouTube, Weather and Maps need internet.";
+  $('[data-a=dfToggle]',card).textContent=dataFree?"Turn internet on":"Turn data-free on";
+ }
+ $('[data-a=dfToggle]',card).addEventListener("click",function(){setDataFree(!dataFree);paint()});
+ $('[data-a=dfSearch]',card).addEventListener("click",function(){openOfflineSearch("")});
+ paint();
+};
+/* No top bar: full screen on first tap (phone), like a real laptop */
+function goFullNoTopBar(){
+ try{
+  if(document.fullscreenElement)return;
+  var el=document.documentElement;
+  if(el.requestFullscreen){var p=el.requestFullscreen({navigationUI:"hide"});if(p&&p.catch)p.catch(function(){})}
+ }catch(e){}
+}
+document.addEventListener("pointerdown",function onceTopBar(){
+ document.removeEventListener("pointerdown",onceTopBar);
+ if(window.matchMedia&&window.matchMedia("(pointer:coarse)").matches)goFullNoTopBar();
+});
+/* Welcome file: data-free + search inside */
+if(FOLDERS.Documents.children[0]&&FOLDERS.Documents.children[0].content.indexOf("Data-free")<0){
+ FOLDERS.Documents.children[0].content+=
+  "\n\nData-free — use without internet:\n"+
+  "Data-free mode is ON, so no data is used. Search (taskbar) looks inside your laptop — apps, files, the how-to guide and laptop parts — and works offline.\n"+
+  "Play Store downloads install onto your desktop and Start menu. Tools and games work inside with no internet.\n"+
+  "YouTube plays inside the laptop browser, not your phone app — it needs internet, so turn data-free off in quick settings first.\n"+
+  "Full screen with no top bar: tap once and the laptop fills the screen, landscape like a real laptop.";
+ FOLDERS.Documents.children[0].size=new Blob([FOLDERS.Documents.children[0].content]).size;
+}
+renderNet();updateWidgetChip();
+</script>
+<script>
+"use strict";
+/* ===== YouTube INSIDE the laptop browser (never the phone app) =====
+   youtube.com blocks embedding and outside links jump to the phone app,
+   so YouTube plays in the embed player inside this laptop window.
+   Search, chips and pasted links all stay inside. Needs internet. */
+function youtubeIdFrom(v){
+ var s=String(v||"").trim();
+ var m=s.match(/(?:youtube\.com\/(?:watch\?[^#]*v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+ if(m)return m[1];
+ if(/^[A-Za-z0-9_-]{11}$/.test(s))return s;
+ return "";
+}
+function isYouTubeUrl(v){return /(^|\.)youtube\.com|youtu\.be/i.test(String(v||""))}
+function ytEmbedSrc(q){
+ var id=youtubeIdFrom(q);
+ if(id)return "https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&rel=0";
+ return "https://www.youtube-nocookie.com/embed?listType=search&list="+encodeURIComponent(q||"amapiano mix")+"&autoplay=1&rel=0";
+}
+function ytHTML(q){
+ var chips=["Amapiano mix","Football highlights","Kaizer Chiefs","Orlando Pirates","Gospel music","Learnerships South Africa","Study music"];
+ return '<div class="ytWrap"><div class="ytBar"><span class="ytLogo"><i>▶<\/i>YouTube<\/span>'+
+  '<input class="input" data-yt-q type="search" placeholder="Search YouTube inside your laptop, or paste a video link" aria-label="Search YouTube inside your laptop" value="'+esc(youtubeIdFrom(q)?"":(q||""))+'">'+
+  '<button type="button" class="btn primary" data-yt-go style="border-radius:22px;padding:10px 22px;background:#ff0033;border-color:#ff0033">Search<\/button><\/div>'+
+  '<div class="ytChips">'+chips.map(function(c){return '<button type="button" class="ytChip" data-yt-chip="'+esc(c)+'">'+esc(c)+"<\/button>"}).join("")+"<\/div>"+
+  '<div class="ytPlayer"><iframe data-yt-frame title="YouTube player inside your laptop" src="'+esc(ytEmbedSrc(q))+'" '+
+  'allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen sandbox="allow-scripts allow-same-origin allow-presentation" referrerpolicy="strict-origin-when-cross-origin"><\/iframe><\/div>'+
+  '<div class="ytNote">▶ Playing <b>inside your laptop browser<\/b> — it will not send you to the YouTube app on your phone. '+
+  "If a video will not play here, paste its link above and it plays inside. YouTube needs internet (data or Wi-Fi).<\/div><\/div>";
+}
+function wireYT(root){
+ var frame=$("[data-yt-frame]",root),input=$("[data-yt-q]",root);
+ function play(q){if(q&&q.trim())frame.src=ytEmbedSrc(q.trim())}
+ $("[data-yt-go]",root).addEventListener("click",function(){play(input.value)});
+ input.addEventListener("keydown",function(e){if(e.key==="Enter")play(input.value)});
+ $$("[data-yt-chip]",root).forEach(function(b){
+  b.addEventListener("click",function(){input.value=b.getAttribute("data-yt-chip");play(input.value)});
+ });
+}
+function offlinePlaceholder(win,id,retry){
+ var a=APPS[id];
+ win.body.innerHTML='<div class="pad"><div class="offCard"><span class="big">'+(dataFree?"🟢":"📶")+"<\/span>"+
+  "<h3>"+esc(a.name)+" needs internet<\/h3>"+
+  "<p>"+esc(netStatusText())+"<br><br>Everything else on your laptop works data-free: search, files, Word, Excel, Camera, Paint, games and downloaded tools."+
+  (id==="youtube"?"<br><br>When internet is on, YouTube plays <b>inside this laptop<\/b> — never in your phone app.":"")+"<\/p>"+
+  '<div class="row"><button type="button" class="btn primary" data-off-search style="border-radius:21px;padding:11px 24px">🔍 Search inside laptop<\/button>'+
+  (navigator.onLine?'<button type="button" class="btn" data-off-net style="border-radius:21px;padding:11px 24px">Turn internet on &amp; open '+esc(a.name)+"<\/button>":"")+
+  "<\/div><\/div><\/div>";
+ $("[data-off-search]",win.body).addEventListener("click",function(){openOfflineSearch("")});
+ var netBtn=$("[data-off-net]",win.body);
+ if(netBtn)netBtn.addEventListener("click",function(){setDataFree(false);retry()});
+}
+/* YouTube opens straight inside the laptop — no install gate, no phone app */
+var _openAppYT=openApp;
+openApp=function(id,arg){
+ if(id==="youtube"&&typeof _openAppPlay==="function")return _openAppPlay(id,arg);
+ return _openAppYT(id,arg);
+};
+BUILDERS.youtube=function(win,arg){
+ if(!netAllowed()){offlinePlaceholder(win,"youtube",function(){BUILDERS.youtube(win,arg)});return}
+ win.body.innerHTML=ytHTML(arg||"amapiano mix");
+ wireYT(win.body);
+ win.onReopen=function(a){if(a&&netAllowed()){win.body.innerHTML=ytHTML(a);wireYT(win.body)}};
+};
+/* Other web apps + Weather/Maps/Teams: blocked while data-free, inside Edge when internet is on */
+["whatsapp","tiktok","facebook","instagram","spotify","gmail","gdrive","news","weather","maps","teams"].forEach(function(id){
+ var orig=BUILDERS[id];if(!orig)return;
+ BUILDERS[id]=function(win,arg){
+  if(!netAllowed()){offlinePlaceholder(win,id,function(){BUILDERS[id](win,arg)});return}
+  orig(win,arg);
+ };
+});
+/* Inside-only link routing is installed at the end of this page (never a phone app). */
+
+/* ===== Microsoft Edge: search inside the laptop first, data-free ===== */
+BUILDERS.browser=function(win,arg){
+ win.body.innerHTML='<div class="browserWrap"><div class="browserBar">'+
+  '<button type="button" class="btn" data-a="back" aria-label="Back">←<\/button>'+
+  '<button type="button" class="btn" data-a="home" aria-label="Home">⌂<\/button>'+
+  '<input class="input" data-a="addr" type="text" placeholder="Search inside laptop (data-free) or type a website" aria-label="Search inside laptop or type a website">'+
+  '<button type="button" class="btn primary" data-a="go">Search<\/button><\/div>'+
+  '<div class="browserView"><div class="newTab" data-a="view" style="text-align:left"><\/div>'+
+  '<iframe class="browserFrame" data-a="frame" title="Web page inside your laptop" hidden '+
+  'sandbox="allow-scripts allow-same-origin allow-forms allow-downloads"><\/iframe><\/div><\/div>';
+ var frame=$('[data-a=frame]',win.body),view=$('[data-a=view]',win.body),addr=$('[data-a=addr]',win.body);
+ var current="";
+ var shortcuts=[["YouTube","youtube","#ff0033","▶"],["WhatsApp","https://web.whatsapp.com","#25d366","✆"],
+  ["TikTok","https://www.tiktok.com","#111","♪"],["Facebook","https://www.facebook.com","#1877f2","f"],
+  ["Wikipedia","https://en.wikipedia.org","#333","W"],["News24","https://www.news24.com","#c00","N"]];
+ function showView(html){frame.hidden=true;frame.src="about:blank";view.hidden=false;view.innerHTML=html}
+ function renderHome(){
+  current="";addr.value="";
+  showView('<div style="max-width:680px;margin:0 auto;text-align:center"><h3>Microsoft Edge<\/h3>'+
+   '<p class="muted" style="margin:0;line-height:1.6">🟢 <b>Data-free search inside your laptop<\/b> — apps, files, guide and parts, with no internet.<br>'+
+   esc(netStatusText())+"<\/p>"+
+   '<div class="searchRow"><input class="input" data-a="q" type="search" placeholder="Search inside laptop — try RAM, Word, battery, CV" aria-label="Search inside your laptop">'+
+   '<button type="button" class="btn primary" data-a="search" style="border-radius:24px;padding:10px 22px">Search<\/button><\/div>'+
+   '<div data-a="results" class="srLight" style="text-align:left"><\/div>'+
+   '<div class="shortcuts">'+shortcuts.map(function(s,i){
+    return '<button type="button" class="shortcut" data-sc="'+i+'"><span class="sc" style="background:'+s[2]+'">'+s[3]+"<\/span>"+esc(s[0])+
+     (netAllowed()?"":'<small style="color:#8a94a6">needs internet<\/small>')+"<\/button>";
+   }).join("")+"<\/div>"+
+   '<p class="muted" style="margin-top:24px;line-height:1.6">YouTube plays inside this laptop browser, not your phone app. '+
+   "Websites need internet — turn data-free off in quick settings when you want them.<\/p><\/div>");
+  var q=$('[data-a=q]',view),box=$('[data-a=results]',view);
+  function doSearch(){
+   var v=q.value.trim();if(!v)return;
+   var results=offlineSearch(v);
+   box.innerHTML='<h4 class="srGroup">Inside your laptop — no data used<\/h4>'+resultsHTML(results,v)+
+    (netAllowed()?'<button type="button" class="btn" data-a="web" style="margin-top:8px;border-radius:19px">Search the web for “'+esc(v)+'” instead (uses data)<\/button>':"");
+   wireResults(box,results);
+   var web=$('[data-a=web]',box);
+   if(web)web.addEventListener("click",function(){navigate("https://duckduckgo.com/?q="+encodeURIComponent(v))});
+  }
+  $('[data-a=search]',view).addEventListener("click",doSearch);
+  q.addEventListener("input",doSearch);
+  q.addEventListener("keydown",function(e){if(e.key==="Enter")doSearch()});
+  $$("[data-sc]",view).forEach(function(b){
+   b.addEventListener("click",function(){
+    var s=shortcuts[+b.getAttribute("data-sc")];
+    if(s[1]==="youtube"){openApp("youtube");return}
+    navigate(s[1]);
+   });
+  });
+ }
+ function showBlocked(url){
+  current=url;addr.value=url;
+  showView('<div class="offCard"><span class="big">'+(dataFree?"🟢":"📶")+"<\/span>"+
+   "<h3>This website needs internet<\/h3>"+
+   "<p>"+esc(url)+"<br><br>"+esc(netStatusText())+
+   "<br>Your laptop, apps, files and search still work data-free.<\/p>"+
+   '<div class="row"><button type="button" class="btn primary" data-a="inside" style="border-radius:21px;padding:11px 24px">🔍 Search inside laptop<\/button>'+
+   (navigator.onLine?'<button type="button" class="btn" data-a="net" style="border-radius:21px;padding:11px 24px">Turn internet on &amp; open site<\/button>':"")+
+   "<\/div><\/div>");
+  $('[data-a=inside]',view).addEventListener("click",function(){openOfflineSearch("")});
+  var net=$('[data-a=net]',view);
+  if(net)net.addEventListener("click",function(){setDataFree(false);navigate(url)});
+ }
+ function navigate(v){
+  v=String(v||"").trim();if(!v)return;
+  if(isYouTubeUrl(v)){openApp("youtube",youtubeIdFrom(v)||"amapiano mix");return}
+  var isUrl=/^https?:\/\//i.test(v)||/^[^\s]+\.[a-z]{2,}(\/\S*)?$/i.test(v);
+  if(!isUrl){ /* a search: inside the laptop, data-free */
+   addr.value=v;
+   showView('<div style="max-width:680px;margin:0 auto" class="srLight">'+
+    '<h3 style="margin:4px 0 2px">“'+esc(v)+'” inside your laptop<\/h3>'+
+    '<p class="muted" style="margin:0 0 8px">Apps, files, guide and parts — no internet, no data used.<\/p>'+
+    '<div data-a="results"><\/div>'+
+    (netAllowed()?'<button type="button" class="btn" data-a="web" style="margin-top:10px;border-radius:19px">Search the web instead (uses data)<\/button>':"")+
+    "<\/div>");
+   var results=offlineSearch(v),box=$('[data-a=results]',view);
+   box.innerHTML=resultsHTML(results,v);wireResults(box,results);
+   var web=$('[data-a=web]',view);
+   if(web)web.addEventListener("click",function(){navigate("https://duckduckgo.com/?q="+encodeURIComponent(v))});
+   return;
+  }
+  var url=/^https?:\/\//i.test(v)?v:"https://"+v;
+  if(!netAllowed()){showBlocked(url);return}
+  current=url;addr.value=url;
+  view.hidden=true;frame.hidden=false;frame.src=url;
+ }
+ $('[data-a=go]',win.body).addEventListener("click",function(){navigate(addr.value)});
+ addr.addEventListener("keydown",function(e){if(e.key==="Enter")navigate(addr.value)});
+ $('[data-a=home]',win.body).addEventListener("click",renderHome);
+ $('[data-a=back]',win.body).addEventListener("click",renderHome);
+ renderHome();
+ win.navigate=navigate;
+ win.onReopen=function(a){if(a)navigate(a)};
+ if(arg)navigate(arg);
+};
+
+/* ===== Play Store downloads SHOW and really install on the desktop ===== */
+var _renderDesktopOff=renderDesktop;
+renderDesktop=function(){
+ _renderDesktopOff();
+ var icons=$("#icons");
+ downloadedApps().forEach(function(c){
+  var b=icons.querySelector('[data-open="'+c.id+'"]');
+  if(b&&!b.querySelector(".newBadge")){
+   var badge=document.createElement("span");badge.className="newBadge";badge.textContent="MY APP";
+   b.appendChild(badge);
+  }
+ });
+};
+var _toastOff=toast,_suppressInstallToast=false;
+toast=function(title,msg){
+ if(_suppressInstallToast&&title.indexOf("Installed")===0)return;
+ _toastOff(title,msg);
+};
+var _installPlayOff=installPlayApp;
+installPlayApp=function(id,onProgress,onDone){
+ _suppressInstallToast=true;
+ return _installPlayOff(id,onProgress,function(){
+  _suppressInstallToast=false;
+  /* Show it first on the desktop so it is easy to see, and keep it there */
+  desktopApps=[id].concat(desktopApps.filter(function(x){return x!==id}));
+  renderDesktop();renderTaskbar();
+  var icons=$("#icons");icons.scrollTop=0;icons.scrollLeft=0;
+  var icon=icons.querySelector('[data-open="'+id+'"]');
+  if(icon){icon.classList.add("justInstalled");
+   setTimeout(function(){icon.classList.remove("justInstalled")},2600)}
+  /* A real entry in Downloads / File Explorer too */
+  var item=catalogItem(id),fname=APPS[id].name+" — laptop app";
+  if(!FOLDERS.Downloads.children.some(function(f){return f.name===fname})){
+   addToFolder(FOLDERS.Downloads,node(fname,"file",{size:(item?item.size:1)*1024*1024}));
+   downloadsLog.unshift({name:fname,size:(item?item.size:1)*1024*1024,time:new Date(),url:""});
+   refreshIfOpen("downloads");refreshIfOpen("explorer");
+  }
+  var t=document.createElement("div");t.className="toast";
+  t.innerHTML="<b>Installed ✓ "+esc(APPS[id].name)+"<\/b>"+
+   "It is now on your desktop (first icon, MY APP) and in Start → My downloaded apps. Saved — it stays after reload."+
+   (WEB_ONLY[id]?" It needs internet to open.":" It works inside your laptop, data-free.")+
+   '<br><button type="button" class="toastBtn">Open '+esc(APPS[id].name)+"<\/button>";
+  $("#toasts").appendChild(t);
+  $(".toastBtn",t).addEventListener("click",function(){t.remove();openApp(id)});
+  setTimeout(function(){t.remove()},9000);
+  if(onDone)onDone();
+ });
+};
+var _playstoreOff=BUILDERS.playstore;
+BUILDERS.playstore=function(win,arg){
+ _playstoreOff(win,arg);
+ var foot=win.body.querySelector(".psFoot");
+ if(foot)foot.innerHTML="Tap <b>Install<\/b> and the app really installs: it shows <b>first on your desktop<\/b> with a MY APP badge, "+
+  "in <b>Start → My downloaded apps<\/b>, and in <b>Downloads<\/b>. Tools, creative apps and games are real laptop apps that work "+
+  "<b>inside, data-free, without internet<\/b>. Popular apps (YouTube, WhatsApp, TikTok…) need internet and open inside the laptop — "+
+  "YouTube plays in the laptop browser, never your phone app. Downloaded apps are saved on this desktop — close and reopen your laptop and they are still here.";
+};
+/* ===== Play Store installs PERSIST after reload (local storage) =====
+   Saved on this device/browser, like a real laptop: install once and the
+   app is still on the desktop, in Start and in My apps after closing and
+   reopening. Uninstall removes it from storage too. If storage is blocked
+   (private mode), the laptop still works for the session. */
+var PLAY_STORE_KEY="lenovo-laptop-playstore-installed-v1";
+function savedPlayApps(){
+ try{
+  var raw=window.localStorage.getItem(PLAY_STORE_KEY);
+  var list=raw?JSON.parse(raw):[];
+  if(!Array.isArray(list))return [];
+  var seen={},out=[];
+  list.forEach(function(id){
+   if(typeof id==="string"&&catalogItem(id)&&!seen[id]){seen[id]=1;out.push(id)}
+  });
+  return out;
+ }catch(e){return []}
+}
+function savePlayApps(){
+ try{
+  var ids=desktopApps.filter(function(id){return catalogItem(id)&&installed[id]});
+  /* Any installed catalog app missing from the desktop still gets saved */
+  downloadedApps().forEach(function(c){if(ids.indexOf(c.id)<0)ids.push(c.id)});
+  window.localStorage.setItem(PLAY_STORE_KEY,JSON.stringify(ids));
+ }catch(e){/* storage blocked: session-only, no crash */}
+}
+function ensureDownloadEntry(id){
+ var item=catalogItem(id),fname=APPS[id].name+" — laptop app";
+ if(!FOLDERS.Downloads.children.some(function(f){return f.name===fname})){
+  addToFolder(FOLDERS.Downloads,node(fname,"file",{size:(item?item.size:1)*1024*1024}));
+  downloadsLog.unshift({name:fname,size:(item?item.size:1)*1024*1024,time:new Date(),url:""});
+ }
+}
+function applySavedPlayApps(ids){
+ /* Remove catalog apps that are no longer saved (e.g. uninstalled in
+    another tab), then restore saved ones first on the desktop. */
+ PLAY_CATALOG.forEach(function(c){
+  if(ids.indexOf(c.id)<0&&installed[c.id]){
+   if(wins[c.id])closeWin(c.id);
+   delete installed[c.id];
+  }
+ });
+ ids.forEach(function(id){installed[id]=1;ensureDownloadEntry(id)});
+ desktopApps=ids.concat(desktopApps.filter(function(id){
+  return ids.indexOf(id)<0&&!(catalogItem(id)&&!installed[id]);
+ }));
+ renderDesktop();renderTaskbar();
+ refreshIfOpen("downloads");refreshIfOpen("explorer");refreshIfOpen("playstore");
+}
+var _installPersistOff=installPlayApp;
+installPlayApp=function(id,onProgress,onDone){
+ return _installPersistOff(id,onProgress,function(){
+  savePlayApps();
+  if(onDone)onDone();
+ });
+};
+var _uninstallPersistOff=uninstallPlayApp;
+uninstallPlayApp=function(id){
+ _uninstallPersistOff(id);
+ savePlayApps();
+};
+/* Keep two open copies of the laptop in sync */
+window.addEventListener("storage",function(e){
+ if(e.key===PLAY_STORE_KEY)applySavedPlayApps(savedPlayApps());
+});
+/* Restore on load: saved apps back on the desktop, first icons, MY APP */
+applySavedPlayApps(savedPlayApps());
+
+/* ===== Everything stays INSIDE the laptop — never a phone app =====
+   window.open and every link are routed into Microsoft Edge / the laptop
+   app that owns them. App deep-links (whatsapp://, intent://, tel:,
+   market: …) are blocked. Real file downloads (download attribute) are
+   left alone so files still save. Framed sites are sandboxed without
+   popups/top-navigation, so they cannot jump out either. */
+function openInsideLaptop(url){
+ var u=String(url||"").trim();
+ if(!u)return null;
+ if(isYouTubeUrl(u)){
+  openApp("youtube",youtubeIdFrom(u)||"amapiano mix");
+  toast("YouTube inside your laptop ▶","Playing here in the laptop browser, not your phone app.");
+  return null;
+ }
+ if(/^mailto:/i.test(u)){
+  var w=openApp("mail"),rest=u.slice(7),parts=rest.split("?"),params={};
+  (parts[1]||"").split("&").forEach(function(kv){
+   var i=kv.indexOf("=");if(i>0)params[kv.slice(0,i)]=decodeURIComponent(kv.slice(i+1).replace(/\+/g," "));
+  });
+  if(w){
+   var to=$('[data-a=to]',w.body),sub=$('[data-a=subject]',w.body),bod=$('[data-a=body]',w.body);
+   if(to)to.value=decodeURIComponent(parts[0]||"");
+   if(sub&&params.subject)sub.value=params.subject;
+   if(bod&&params.body)bod.value=params.body;
+  }
+  toast("Email inside your laptop","Opened in Outlook here — no phone mail app.");
+  return null;
+ }
+ if(/^(blob:|data:)/i.test(u)){
+  var bw=openApp("browser");
+  if(bw){
+   var frame=$('[data-a=frame]',bw.body),view=$('[data-a=view]',bw.body)||$('[data-a=newtab]',bw.body),addr=$('[data-a=addr]',bw.body);
+   if(view)view.hidden=true;
+   if(frame){frame.hidden=false;frame.src=u}
+   if(addr)addr.value="File inside your laptop";
+  }
+  return null;
+ }
+ if(/^https?:\/\//i.test(u)){
+  if(!netAllowed()){
+   var m=u.match(/[?&]q=([^&]+)/);
+   if(m)openOfflineSearch(decodeURIComponent(m[1].replace(/\+/g," ")));
+   else toast("Data-free mode 🟢","That website needs internet. Search inside your laptop instead, or turn data-free off in quick settings.");
+   return null;
+  }
+  openApp("browser",u);
+  return null;
+ }
+ toast("Stays inside your laptop","That link tries to open a phone app, so it was blocked. Use the app inside your laptop instead.");
+ return null;
+}
+window.open=function(url){return openInsideLaptop(url)};
+document.addEventListener("click",function(e){
+ var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;
+ if(!a||a.hasAttribute("download"))return;
+ var href=a.getAttribute("href")||"";
+ if(!href||href.charAt(0)==="#")return;
+ e.preventDefault();e.stopPropagation();
+ openInsideLaptop(a.href||href);
+},true);
+renderDesktop();
 </script>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js")</script></body>
 </html>
